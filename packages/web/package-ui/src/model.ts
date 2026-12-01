@@ -1,4 +1,14 @@
-import type { PackageBillingMode, PackageBizCode, PackageItem, PackageKind } from '@go-tech/types';
+import type {
+  PackageAddon,
+  PackageBillingMode,
+  PackageBizCode,
+  PackageDetail,
+  PackageItem,
+  PackageKind
+} from '@go-tech/types';
+
+type PackageCardMenuItem = Pick<PackageItem, 'isHighlight' | 'menuId' | 'menuTitle' | 'sortOrder'> &
+  Partial<Pick<PackageItem, 'level' | 'menuIcon' | 'parentId'>>;
 
 /** Presentation data only. Applications adapt their API fields to this contract. */
 export interface PackageCardPlan {
@@ -10,7 +20,7 @@ export interface PackageCardPlan {
   features?: readonly string[];
   isRecommended?: boolean;
   itemType?: number;
-  menu?: readonly Pick<PackageItem, 'isHighlight' | 'menuId' | 'menuTitle' | 'sortOrder'>[];
+  menu?: readonly PackageCardMenuItem[];
   note?: string;
   originalPrice?: number;
   packageKind?: PackageKind;
@@ -18,6 +28,41 @@ export interface PackageCardPlan {
   price?: number;
   subtitle?: string;
   summary?: string;
+}
+
+const entryCountKeys = ['customerCount', 'consultCount', 'contractCount', 'followCount', 'invoiceCount'] as const;
+type AddonCounts = Pick<PackageDetail, 'dataCount'> & Partial<Record<(typeof entryCountKeys)[number], number>>;
+
+type AddonCardSource = Pick<PackageAddon, 'itemName' | 'itemType' | 'price'> & {
+  detail?: Pick<PackageDetail, 'billingLabel' | 'billingMode' | 'features' | 'summary'> &
+    AddonCounts & { menu?: readonly PackageCardMenuItem[] };
+};
+
+export function getAddonCount(detail: AddonCounts, itemType: number) {
+  if (itemType !== 4) return detail.dataCount;
+
+  let total: number | undefined;
+  for (const key of entryCountKeys) {
+    const count = detail[key];
+    if (typeof count === 'number') total = (total ?? 0) + count;
+  }
+  return total ?? detail.dataCount;
+}
+
+export function toAddonCardPlan(addon: AddonCardSource, product: PackageBizCode): PackageCardPlan {
+  const detail = addon.detail ?? {};
+  return {
+    billingLabel: detail.billingLabel,
+    billingMode: detail.billingMode ?? (product === 'hr' ? 'employee_month' : 'unit_month'),
+    count: [2, 3, 4, 5].includes(addon.itemType) ? getAddonCount(detail, addon.itemType) : undefined,
+    features: detail.features,
+    itemType: addon.itemType,
+    menu: detail.menu,
+    packageKind: 'addon',
+    packageName: addon.itemName,
+    price: addon.price,
+    summary: detail.summary
+  };
 }
 
 export const billingLabels = {
@@ -41,20 +86,66 @@ export function getPackageFeatures(plan: Pick<PackageCardPlan, 'features' | 'men
   return [...new Set((highlights.length ? highlights : items).map(item => item.menuTitle))].slice(0, 6);
 }
 
+export function getPmsFeatureGroups(menu: readonly PackageCardMenuItem[] = []) {
+  const modules = menu.filter(item => item.level === 0);
+  const features = menu.filter(item => item.level === 1);
+
+  return modules.map(module => ({
+    id: String(module.menuId),
+    title: module.menuTitle,
+    features: features.filter(item => item.parentId === module.menuId).map(item => item.menuTitle)
+  }));
+}
+
+export function getHrFeatureGroups(menu: readonly PackageCardMenuItem[] = []) {
+  const visibleItems = menu.filter(item => item.level !== undefined && item.level >= 1 && item.level < 4);
+  const itemsById = new Map(visibleItems.map(item => [item.menuId, item]));
+  const groups = visibleItems
+    .filter(item => item.level === 1)
+    .map(module => ({ id: String(module.menuId), title: module.menuTitle, features: [] as string[] }));
+  const groupsById = new Map(groups.map(group => [group.id, group]));
+
+  for (const item of visibleItems.filter(feature => feature.level !== 1)) {
+    const visited = new Set([item.menuId]);
+    let parentId = item.parentId;
+    while (parentId !== null && parentId !== undefined && !visited.has(parentId)) {
+      visited.add(parentId);
+      const parent = itemsById.get(parentId);
+      if (!parent) break;
+      if (parent.level === 1) {
+        groupsById.get(String(parent.menuId))?.features.push(item.menuTitle);
+        break;
+      }
+      parentId = parent.parentId;
+    }
+  }
+
+  return groups;
+}
+
 export const getBillingLabel = (plan: Pick<PackageCardPlan, 'billingLabel' | 'billingMode'>) =>
   plan.billingLabel || billingLabels[plan.billingMode ?? 'year'];
 
-export function getAddonBillingLabel(
-  plan: Pick<PackageCardPlan, 'billingLabel' | 'billingMode' | 'count' | 'itemType'>
-) {
-  if (plan.itemType === 2) {
-    return ' 月';
+export function getAddonBillingLabel({
+  billingLabel,
+  billingMode,
+  count,
+  itemType
+}: Pick<PackageCardPlan, 'billingLabel' | 'billingMode' | 'count' | 'itemType'>) {
+  const customLabel = typeof billingLabel === 'string' ? billingLabel.trim() : '';
+  if (customLabel) return customLabel;
+
+  const hasCount = typeof count === 'number' && Number.isSafeInteger(count) && count > 0;
+  if (itemType === 4 || itemType === 5) {
+    const unit = itemType === 5 ? 'GB' : '条';
+    return hasCount ? `${count}${unit} / 月` : `每${unit} / 月`;
   }
-  const quantityType = plan.itemType === 3;
-  if (!quantityType || !Number.isSafeInteger(plan.count) || Number(plan.count) <= 0) return getBillingLabel(plan);
-  if (plan.billingMode === 'employee_month') return `${plan.count}名員工 / 月`;
-  if (plan.billingMode === 'unit_month') return `${plan.count}個單位 / 月`;
-  return getBillingLabel(plan);
+  if (itemType === 2) return ' 月';
+  if (itemType === 3 && hasCount) {
+    if (billingMode === 'employee_month') return `${count}名員工 / 月`;
+    if (billingMode === 'unit_month') return `${count}個單位 / 月`;
+  }
+  return getBillingLabel({ billingMode });
 }
 
 export function getCapacityLabel(plan: Pick<PackageCardPlan, 'capacityLabel' | 'count'>, product: PackageBizCode) {

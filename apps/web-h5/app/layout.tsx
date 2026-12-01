@@ -4,13 +4,14 @@ import type { Metadata } from 'next';
 import { hasLocale } from 'next-intl';
 import { ThemeProvider } from 'next-themes';
 import { headers } from 'next/headers';
+import Script from 'next/script';
 import { connection } from 'next/server';
 import { routing } from '@/i18n/routing';
 import { RuntimeConfigProvider } from '@/lib/runtime-config/provider';
 import { configValue, publicSnapshot } from '@/lib/runtime-config/server';
-import { createSvgSpriteHtml } from '@/plugins/createSvgIcons';
 // oxlint-disable import/no-unassigned-import
 import './globals.css';
+import { createSvgSpriteHtml } from '@/plugins/createSvgIcons';
 
 export async function generateMetadata(): Promise<Metadata> {
   await connection();
@@ -33,6 +34,21 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
 
   return (
     <html lang={language} suppressHydrationWarning>
+      <Script id="googletagmanager" strategy="afterInteractive">
+        {`(function () {
+          window.dataLayer = window.dataLayer || [];
+          function gtag() {
+            window.dataLayer.push(arguments);
+          }
+          gtag('js', new Date());
+
+          window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+          const script = document.createElement('script');
+          script.async = true;
+          script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-T6TZQGBX';
+          document.head.appendChild(script);
+        })();`}
+      </Script>
       <body className="w-full">
         <div aria-hidden="true" dangerouslySetInnerHTML={{ __html: svgSpriteHtml }} />
         <RuntimeConfigProvider initial={initialConfig}>
