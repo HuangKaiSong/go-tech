@@ -27,6 +27,7 @@ import {
   APPROVAL_LEVEL_TITLES,
   approveDist,
   DIST_STATUS_TEXT,
+  type DistBatchDetail,
   type DistItem,
   type DistStatus,
   executeDist,
@@ -75,6 +76,510 @@ const payColors: Record<PayStatus, string> = {
   4: 'bg-muted text-muted-foreground border-border'
 };
 const num = (v: number | null | undefined) => (v ?? 0).toLocaleString();
+
+function AnomalyNotice({ count }: { count: number }) {
+  const { t } = useTranslation();
+  if (count === 0) return null;
+
+  return (
+    <div className="flex items-start gap-3 rounded-lg border border-warning/30 bg-warning/10 p-3">
+      <AlertTriangle className="h-5 w-5 text-warning shrink-0 mt-0.5" />
+      <div className="text-sm">
+        <span className="font-semibold text-warning">{t('{{n}} 項異動提醒', { n: count })}</span>
+        <span className="text-muted-foreground"> {t('— 詳見「批次資訊」頁的異動檢測。')}</span>
+      </div>
+    </div>
+  );
+}
+
+function EmployeePayrollCard({ selected }: { selected: DistItem }) {
+  const { t } = useTranslation();
+  return (
+    <Card>
+      <CardHeader className="pb-3">
+        <CardTitle className="text-lg">{t('發薪詳情')}</CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        <div className="flex items-center gap-3 mb-2">
+          <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center">
+            <User className="h-5 w-5 text-primary" />
+          </div>
+          <div>
+            <p className="font-semibold">{selected.employeeName}</p>
+            <p className="text-xs text-muted-foreground">
+              {selected.employeeNo} · {selected.position}
+            </p>
+          </div>
+        </div>
+        <Separator />
+        <div className="space-y-3 text-sm">
+          <div className="flex justify-between">
+            <span className="text-muted-foreground flex items-center gap-1">
+              <Building2 className="h-3.5 w-3.5" /> {t('部門')}
+            </span>
+            <span className="font-medium">{selected.departmentName}</span>
+          </div>
+          {selected.baseSalary != null && (
+            <>
+              <div className="flex justify-between">
+                <span className="text-muted-foreground">{t('適用方案')}</span>
+                <span className="font-medium text-primary">{selected.planName || t('未指定')}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-muted-foreground">{t('薪資類型 / 退休計劃')}</span>
+                <span className="flex items-center gap-1.5">
+                  <Badge variant="outline" className="text-xs bg-primary/10 text-primary border-primary/20">
+                    {t(salaryTypeLabel(selected.salaryType ?? undefined))}
+                  </Badge>
+                  {selected.retireScheme && (
+                    <Badge variant="outline" className="text-xs bg-accent/10 text-accent-foreground border-accent/20">
+                      {selected.retireScheme}
+                    </Badge>
+                  )}
+                </span>
+              </div>
+            </>
+          )}
+          <div className="flex justify-between">
+            <span className="text-muted-foreground flex items-center gap-1">
+              <CreditCard className="h-3.5 w-3.5" /> {t('支付方式')}
+            </span>
+            <span className="font-medium">{selected.paymentType ?? '—'}</span>
+          </div>
+          <div className="flex justify-between">
+            <span className="text-muted-foreground flex items-center gap-1">
+              <CreditCard className="h-3.5 w-3.5" /> {t('銀行')}
+            </span>
+            <span className="font-medium">{selected.bankName ?? '—'}</span>
+          </div>
+          <div className="flex justify-between">
+            <span className="text-muted-foreground flex items-center gap-1">
+              <CreditCard className="h-3.5 w-3.5" /> {t('帳號')}
+            </span>
+            <span className="font-medium font-mono">{selected.bankAccount ?? '—'}</span>
+          </div>
+          <Separator />
+          <div className="flex justify-between">
+            <span className="text-muted-foreground">{t('發放狀態')}</span>
+            <Badge variant="outline" className={payColors[selected.payStatus]}>
+              {t(PAY_STATUS_TEXT[selected.payStatus])}
+            </Badge>
+          </div>
+          {selected.payStatus === 2 && (
+            <>
+              <div className="flex justify-between">
+                <span className="text-muted-foreground flex items-center gap-1">
+                  <Clock className="h-3.5 w-3.5" /> {t('發放時間')}
+                </span>
+                <span className="font-medium">{selected.payTime}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-muted-foreground flex items-center gap-1">
+                  <FileText className="h-3.5 w-3.5" /> {t('交易編號')}
+                </span>
+                <span className="font-medium text-xs font-mono">{selected.transactionId}</span>
+              </div>
+            </>
+          )}
+        </div>
+        <Separator />
+        {/* 收入/扣款逐項（取自來源核算明細，與薪資計算詳情一致） */}
+        {selected.baseSalary != null && (
+          <>
+            <div>
+              <p className="text-sm font-semibold text-success mb-2">{t('收入項目')}</p>
+              <div className="space-y-2">
+                <div className="flex justify-between text-sm">
+                  <span>{t('基本薪資')}</span>
+                  <span className="font-medium">{num(selected.baseSalary)}</span>
+                </div>
+                {selected.allowances
+                  .filter(a => !a.name.includes('（獎懲）'))
+                  .map((a, i) => (
+                    <div key={i} className="flex justify-between text-sm">
+                      <span>{a.name}</span>
+                      <span className="font-medium">{num(a.amount)}</span>
+                    </div>
+                  ))}
+                {(selected.overtimeAmount ?? 0) > 0 && (
+                  <div className="flex justify-between text-sm">
+                    <span>
+                      {t('加班費')}
+                      {(selected.overtimeHours ?? 0) > 0 && (
+                        <span className="text-muted-foreground ml-1">
+                          ({t('{{h}} 小時', { h: selected.overtimeHours })})
+                        </span>
+                      )}
+                    </span>
+                    <span className="font-medium">{num(selected.overtimeAmount)}</span>
+                  </div>
+                )}
+                {selected.allowances.filter(a => a.name.includes('（獎懲）')).length > 0 && (
+                  <>
+                    <Separator className="my-1" />
+                    <p className="text-xs font-medium text-primary">{t('獎金（來自獎懲管理）')}</p>
+                    {selected.allowances
+                      .filter(a => a.name.includes('（獎懲）'))
+                      .map((a, i) => (
+                        <div key={`bp-${i}`} className="flex justify-between text-sm">
+                          <span className="flex items-center gap-1">
+                            <Badge
+                              variant="outline"
+                              className="text-[10px] px-1 py-0 bg-success/10 text-success border-success/20"
+                            >
+                              {t('獎')}
+                            </Badge>
+                            {a.name.replace('（獎懲）', '')}
+                          </span>
+                          <span className="font-medium text-success">+{num(a.amount)}</span>
+                        </div>
+                      ))}
+                  </>
+                )}
+                <Separator />
+                <div className="flex justify-between text-sm font-semibold">
+                  <span>{t('收入小計')}</span>
+                  <span className="text-success">{num(selected.totalEarnings ?? selected.grossSalary)}</span>
+                </div>
+              </div>
+            </div>
+
+            <Separator />
+            <div>
+              <p className="text-sm font-semibold text-destructive mb-2">{t('扣款項目')}</p>
+              <div className="space-y-2">
+                {selected.deductions
+                  .filter(d => !d.name.includes('（獎懲）'))
+                  .map((d, i) => (
+                    <div key={i} className="flex justify-between text-sm">
+                      <span>{d.name}</span>
+                      <span className="font-medium text-destructive">-{num(d.amount)}</span>
+                    </div>
+                  ))}
+                {selected.deductions.filter(d => d.name.includes('（獎懲）')).length > 0 && (
+                  <>
+                    <Separator className="my-1" />
+                    <p className="text-xs font-medium text-primary">{t('罰款（來自獎懲管理）')}</p>
+                    {selected.deductions
+                      .filter(d => d.name.includes('（獎懲）'))
+                      .map((d, i) => (
+                        <div key={`bp-d-${i}`} className="flex justify-between text-sm">
+                          <span className="flex items-center gap-1">
+                            <Badge
+                              variant="outline"
+                              className="text-[10px] px-1 py-0 bg-destructive/10 text-destructive border-destructive/20"
+                            >
+                              {t('罰')}
+                            </Badge>
+                            {d.name.replace('（獎懲）', '')}
+                          </span>
+                          <span className="font-medium text-destructive">-{num(d.amount)}</span>
+                        </div>
+                      ))}
+                  </>
+                )}
+                {selected.deductions.length === 0 && <p className="text-sm text-muted-foreground">{t('無扣款項目')}</p>}
+                <Separator />
+                <div className="flex justify-between text-sm font-semibold">
+                  <span>{t('扣款小計')}</span>
+                  <span className="text-destructive">-{num(selected.totalDeduction ?? selected.deduction)}</span>
+                </div>
+              </div>
+            </div>
+
+            <Separator />
+          </>
+        )}
+
+        <div className="bg-primary/5 rounded-lg p-4">
+          <div className="flex justify-between items-center">
+            <span className="font-semibold text-foreground">{t('實發金額')}</span>
+            <span className="text-2xl font-bold text-primary">HK$ {num(selected.netSalary)}</span>
+          </div>
+        </div>
+        <div className="flex justify-between text-sm px-1">
+          <span className="text-muted-foreground">{t('公司承擔（僱主供款）')}</span>
+          <span className="font-medium text-accent-foreground">HK$ {num(selected.employerContribution)}</span>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+function EmployeePayrollTab({
+  items,
+  onSearchChange,
+  onSelect,
+  search,
+  selected
+}: {
+  items: DistItem[];
+  onSearchChange: (search: string) => void;
+  onSelect: (item: DistItem) => void;
+  search: string;
+  selected: DistItem | null;
+}) {
+  const { t } = useTranslation();
+  const filtered = items.filter(
+    e =>
+      (e.employeeName || '').includes(search) ||
+      (e.employeeNo || '').toLowerCase().includes(search.toLowerCase()) ||
+      (e.departmentName || '').includes(search)
+  );
+
+  return (
+    <TabsContent value="employees">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="lg:col-span-2">
+          <Card>
+            <CardHeader className="pb-3">
+              <div className="flex items-center justify-between">
+                <CardTitle className="text-lg">{t('員工發薪明細')}</CardTitle>
+                <div className="relative w-64">
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                  <Input
+                    placeholder={t('搜尋員工...')}
+                    value={search}
+                    onChange={e => onSearchChange(e.target.value)}
+                    className="pl-9 h-9"
+                  />
+                </div>
+              </div>
+            </CardHeader>
+            <CardContent className="p-0">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>{t('員工')}</TableHead>
+                    <TableHead>{t('支付方式')}</TableHead>
+                    <TableHead>{t('銀行 / 帳號')}</TableHead>
+                    <TableHead className="text-right">{t('實發金額')}</TableHead>
+                    <TableHead>{t('狀態')}</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {filtered.map(emp => (
+                    <TableRow
+                      key={emp.id}
+                      className={`cursor-pointer hover:bg-muted/50 ${selected?.id === emp.id ? 'bg-primary/5' : ''}`}
+                      onClick={() => onSelect(emp)}
+                    >
+                      <TableCell>
+                        <div>
+                          <p className="font-medium">{emp.employeeName}</p>
+                          <p className="text-xs text-muted-foreground">{emp.employeeNo}</p>
+                        </div>
+                      </TableCell>
+                      <TableCell>{emp.paymentType ?? '—'}</TableCell>
+                      <TableCell>
+                        <div className="text-sm">{emp.bankName ?? '—'}</div>
+                        <div className="font-mono text-xs text-muted-foreground">{emp.bankAccount ?? '—'}</div>
+                      </TableCell>
+                      <TableCell className="text-right font-semibold">{num(emp.netSalary)}</TableCell>
+                      <TableCell>
+                        <Badge variant="outline" className={payColors[emp.payStatus]}>
+                          {t(PAY_STATUS_TEXT[emp.payStatus])}
+                        </Badge>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+        </div>
+
+        <div className="lg:sticky lg:top-0 lg:self-start lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto">
+          {selected ? (
+            <EmployeePayrollCard selected={selected} />
+          ) : (
+            <Card>
+              <CardContent className="p-12 text-center text-muted-foreground">
+                <DollarSign className="h-12 w-12 mx-auto mb-4 opacity-30" />
+                <p>{t('點擊左側員工查看發薪詳情')}</p>
+              </CardContent>
+            </Card>
+          )}
+        </div>
+      </div>
+    </TabsContent>
+  );
+}
+
+function BatchInfoTab({
+  anomalies,
+  record
+}: {
+  anomalies: DistBatchDetail['anomalies'];
+  record: DistBatchDetail['batch'];
+}) {
+  const { t } = useTranslation();
+  return (
+    <TabsContent value="info">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-lg">{t('基本資訊')}</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            {[
+              { label: '薪資期間', value: record.period },
+              { label: '發薪日期', value: record.payDate ?? '—' },
+              { label: '發放群組', value: record.payrollGroup },
+              { label: '主要支付方式', value: record.payMethod ? t(record.payMethod) : '—' },
+              { label: '建立者', value: record.createUserName ?? '—' },
+              { label: '終審人', value: record.approvedByName ?? '—' },
+              { label: '備註', value: record.note ?? '—' }
+            ].map(item => (
+              <div key={item.label} className="flex justify-between text-sm">
+                <span className="text-muted-foreground">{t(item.label)}</span>
+                <span className="font-medium">{item.value}</span>
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-lg">{t('異動檢測')}</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-2">
+            {anomalies.length === 0 ? (
+              <p className="text-sm text-muted-foreground">{t('本批次無環比異動。')}</p>
+            ) : (
+              anomalies.map((a, i) => (
+                <div
+                  key={i}
+                  className={`flex items-start gap-2 p-2 rounded-md border text-sm ${a.severity === 'warning' ? 'bg-warning/10 border-warning/20' : 'bg-primary/10 border-primary/20'}`}
+                >
+                  {a.severity === 'warning' ? (
+                    <AlertTriangle className="h-4 w-4 mt-0.5 text-warning shrink-0" />
+                  ) : (
+                    <AlertCircle className="h-4 w-4 mt-0.5 text-primary shrink-0" />
+                  )}
+                  <div className="flex-1">
+                    <span className="font-medium">{a.name}</span>
+                    <span className="text-muted-foreground mx-1">·</span>
+                    <span className="text-muted-foreground">{a.department}</span>
+                    <Badge variant="outline" className="text-xs px-1 py-0 ml-1">
+                      {t(a.type)}
+                    </Badge>
+                    <p className="mt-0.5 text-muted-foreground">{a.description}</p>
+                  </div>
+                </div>
+              ))
+            )}
+          </CardContent>
+        </Card>
+      </div>
+    </TabsContent>
+  );
+}
+
+function ApprovalTimelineTab({
+  levelTitles,
+  logs,
+  record,
+  totalLevels
+}: {
+  levelTitles: string[];
+  logs: DistBatchDetail['logs'];
+  record: DistBatchDetail['batch'];
+  totalLevels: number;
+}) {
+  const { t } = useTranslation();
+  // 審批步驟：由 approvalLevel 推導完成度
+  const steps = levelTitles.slice(0, totalLevels).map((title, i) => ({
+    level: i + 1,
+    title,
+    done: (record.approvalLevel ?? 0) >= i + 1,
+    current: record.status === 2 && (record.approvalLevel ?? 0) === i
+  }));
+
+  return (
+    <TabsContent value="timeline">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-lg">{t('審批進度')}</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-0">
+              {steps.map((step, i) => (
+                <div key={step.level} className="flex gap-4">
+                  <div className="flex flex-col items-center">
+                    <div
+                      className={`h-8 w-8 rounded-full flex items-center justify-center text-sm font-bold ${step.done ? 'bg-success text-success-foreground' : step.current ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground'}`}
+                    >
+                      {step.done ? <CheckCircle className="h-4 w-4" /> : step.level}
+                    </div>
+                    {i < steps.length - 1 && (
+                      <div className={`w-0.5 h-12 ${step.done ? 'bg-success/30' : 'bg-border'}`} />
+                    )}
+                  </div>
+                  <div className="pb-6">
+                    <p className={`font-semibold ${step.done ? 'text-foreground' : 'text-muted-foreground'}`}>
+                      {t(step.title)}
+                    </p>
+                    {step.current && (
+                      <Badge variant="outline" className="bg-primary/10 text-primary border-primary/20 text-xs mt-1">
+                        {t('當前節點')}
+                      </Badge>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-lg">{t('審批日誌')}</CardTitle>
+          </CardHeader>
+          <CardContent className="p-0">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>{t('時間')}</TableHead>
+                  <TableHead>{t('操作')}</TableHead>
+                  <TableHead>{t('操作人')}</TableHead>
+                  <TableHead>{t('備註')}</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {logs.map(l => (
+                  <TableRow key={l.id}>
+                    <TableCell className="text-muted-foreground whitespace-nowrap text-xs">
+                      {l.time?.slice(0, 16)}
+                    </TableCell>
+                    <TableCell>
+                      <Badge variant="outline" className="text-xs">
+                        {t(l.action)}
+                      </Badge>
+                    </TableCell>
+                    <TableCell className="text-sm">
+                      {l.operator}
+                      <span className="text-xs text-muted-foreground block">{t(l.role)}</span>
+                    </TableCell>
+                    <TableCell className="text-muted-foreground text-xs max-w-[160px] truncate">
+                      {l.comment ?? '—'}
+                    </TableCell>
+                  </TableRow>
+                ))}
+                {logs.length === 0 && (
+                  <TableRow>
+                    <TableCell colSpan={4} className="text-center py-8 text-muted-foreground">
+                      {t('尚無審批記錄')}
+                    </TableCell>
+                  </TableRow>
+                )}
+              </TableBody>
+            </Table>
+          </CardContent>
+        </Card>
+      </div>
+    </TabsContent>
+  );
+}
 
 export default function PayrollDistDetail() {
   const { t } = useTranslation();
@@ -171,13 +676,7 @@ export default function PayrollDistDetail() {
   const logs = data.logs;
   const anomalies = data.anomalies;
   const totalLevels = data.totalLevels ?? levelTitles.length;
-
-  const filtered = items.filter(
-    e =>
-      (e.employeeName || '').includes(search) ||
-      (e.employeeNo || '').toLowerCase().includes(search.toLowerCase()) ||
-      (e.departmentName || '').includes(search)
-  );
+  const levelTitle = levelTitles[Math.min(record.approvalLevel ?? 0, totalLevels - 1)];
 
   const canSubmit = record.status === 1;
   // 僅「當前級合法審批人」可審(與發薪審核頁口徑一致)；無權者不顯示按鈕
@@ -201,14 +700,6 @@ export default function PayrollDistDetail() {
       color: 'text-accent-foreground'
     }
   ];
-
-  // 審批步驟：由 approvalLevel 推導完成度
-  const steps = levelTitles.slice(0, totalLevels).map((title, i) => ({
-    level: i + 1,
-    title,
-    done: (record.approvalLevel ?? 0) >= i + 1,
-    current: record.status === 2 && (record.approvalLevel ?? 0) === i
-  }));
 
   return (
     <div className="space-y-6 p-6">
@@ -298,15 +789,7 @@ export default function PayrollDistDetail() {
         ))}
       </div>
 
-      {anomalies.length > 0 && (
-        <div className="flex items-start gap-3 rounded-lg border border-warning/30 bg-warning/10 p-3">
-          <AlertTriangle className="h-5 w-5 text-warning shrink-0 mt-0.5" />
-          <div className="text-sm">
-            <span className="font-semibold text-warning">{t('{{n}} 項異動提醒', { n: anomalies.length })}</span>
-            <span className="text-muted-foreground"> {t('— 詳見「批次資訊」頁的異動檢測。')}</span>
-          </div>
-        </div>
-      )}
+      <AnomalyNotice count={anomalies.length} />
 
       <Tabs defaultValue="employees" className="space-y-4">
         <TabsList>
@@ -315,443 +798,17 @@ export default function PayrollDistDetail() {
           <TabsTrigger value="timeline">{t('審批流程')}</TabsTrigger>
         </TabsList>
 
-        <TabsContent value="employees">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div className="lg:col-span-2">
-              <Card>
-                <CardHeader className="pb-3">
-                  <div className="flex items-center justify-between">
-                    <CardTitle className="text-lg">{t('員工發薪明細')}</CardTitle>
-                    <div className="relative w-64">
-                      <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                      <Input
-                        placeholder={t('搜尋員工...')}
-                        value={search}
-                        onChange={e => setSearch(e.target.value)}
-                        className="pl-9 h-9"
-                      />
-                    </div>
-                  </div>
-                </CardHeader>
-                <CardContent className="p-0">
-                  <Table>
-                    <TableHeader>
-                      <TableRow>
-                        <TableHead>{t('員工')}</TableHead>
-                        <TableHead>{t('支付方式')}</TableHead>
-                        <TableHead>{t('銀行 / 帳號')}</TableHead>
-                        <TableHead className="text-right">{t('實發金額')}</TableHead>
-                        <TableHead>{t('狀態')}</TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {filtered.map(emp => (
-                        <TableRow
-                          key={emp.id}
-                          className={`cursor-pointer hover:bg-muted/50 ${selected?.id === emp.id ? 'bg-primary/5' : ''}`}
-                          onClick={() => setSelected(emp)}
-                        >
-                          <TableCell>
-                            <div>
-                              <p className="font-medium">{emp.employeeName}</p>
-                              <p className="text-xs text-muted-foreground">{emp.employeeNo}</p>
-                            </div>
-                          </TableCell>
-                          <TableCell>{emp.paymentType ?? '—'}</TableCell>
-                          <TableCell>
-                            <div className="text-sm">{emp.bankName ?? '—'}</div>
-                            <div className="font-mono text-xs text-muted-foreground">{emp.bankAccount ?? '—'}</div>
-                          </TableCell>
-                          <TableCell className="text-right font-semibold">{num(emp.netSalary)}</TableCell>
-                          <TableCell>
-                            <Badge variant="outline" className={payColors[emp.payStatus]}>
-                              {t(PAY_STATUS_TEXT[emp.payStatus])}
-                            </Badge>
-                          </TableCell>
-                        </TableRow>
-                      ))}
-                    </TableBody>
-                  </Table>
-                </CardContent>
-              </Card>
-            </div>
+        <EmployeePayrollTab
+          items={items}
+          search={search}
+          onSearchChange={setSearch}
+          selected={selected}
+          onSelect={setSelected}
+        />
 
-            <div className="lg:sticky lg:top-0 lg:self-start lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto">
-              {selected ? (
-                <Card>
-                  <CardHeader className="pb-3">
-                    <CardTitle className="text-lg">{t('發薪詳情')}</CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    <div className="flex items-center gap-3 mb-2">
-                      <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center">
-                        <User className="h-5 w-5 text-primary" />
-                      </div>
-                      <div>
-                        <p className="font-semibold">{selected.employeeName}</p>
-                        <p className="text-xs text-muted-foreground">
-                          {selected.employeeNo} · {selected.position}
-                        </p>
-                      </div>
-                    </div>
-                    <Separator />
-                    <div className="space-y-3 text-sm">
-                      <div className="flex justify-between">
-                        <span className="text-muted-foreground flex items-center gap-1">
-                          <Building2 className="h-3.5 w-3.5" /> {t('部門')}
-                        </span>
-                        <span className="font-medium">{selected.departmentName}</span>
-                      </div>
-                      {selected.baseSalary != null && (
-                        <>
-                          <div className="flex justify-between">
-                            <span className="text-muted-foreground">{t('適用方案')}</span>
-                            <span className="font-medium text-primary">{selected.planName || t('未指定')}</span>
-                          </div>
-                          <div className="flex justify-between">
-                            <span className="text-muted-foreground">{t('薪資類型 / 退休計劃')}</span>
-                            <span className="flex items-center gap-1.5">
-                              <Badge variant="outline" className="text-xs bg-primary/10 text-primary border-primary/20">
-                                {t(salaryTypeLabel(selected.salaryType ?? undefined))}
-                              </Badge>
-                              {selected.retireScheme && (
-                                <Badge
-                                  variant="outline"
-                                  className="text-xs bg-accent/10 text-accent-foreground border-accent/20"
-                                >
-                                  {selected.retireScheme}
-                                </Badge>
-                              )}
-                            </span>
-                          </div>
-                        </>
-                      )}
-                      <div className="flex justify-between">
-                        <span className="text-muted-foreground flex items-center gap-1">
-                          <CreditCard className="h-3.5 w-3.5" /> {t('支付方式')}
-                        </span>
-                        <span className="font-medium">{selected.paymentType ?? '—'}</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-muted-foreground flex items-center gap-1">
-                          <CreditCard className="h-3.5 w-3.5" /> {t('銀行')}
-                        </span>
-                        <span className="font-medium">{selected.bankName ?? '—'}</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-muted-foreground flex items-center gap-1">
-                          <CreditCard className="h-3.5 w-3.5" /> {t('帳號')}
-                        </span>
-                        <span className="font-medium font-mono">{selected.bankAccount ?? '—'}</span>
-                      </div>
-                      <Separator />
-                      <div className="flex justify-between">
-                        <span className="text-muted-foreground">{t('發放狀態')}</span>
-                        <Badge variant="outline" className={payColors[selected.payStatus]}>
-                          {t(PAY_STATUS_TEXT[selected.payStatus])}
-                        </Badge>
-                      </div>
-                      {selected.payStatus === 2 && (
-                        <>
-                          <div className="flex justify-between">
-                            <span className="text-muted-foreground flex items-center gap-1">
-                              <Clock className="h-3.5 w-3.5" /> {t('發放時間')}
-                            </span>
-                            <span className="font-medium">{selected.payTime}</span>
-                          </div>
-                          <div className="flex justify-between">
-                            <span className="text-muted-foreground flex items-center gap-1">
-                              <FileText className="h-3.5 w-3.5" /> {t('交易編號')}
-                            </span>
-                            <span className="font-medium text-xs font-mono">{selected.transactionId}</span>
-                          </div>
-                        </>
-                      )}
-                    </div>
-                    <Separator />
+        <BatchInfoTab record={record} anomalies={anomalies} />
 
-                    {/* 收入/扣款逐項（取自來源核算明細，與薪資計算詳情一致） */}
-                    {selected.baseSalary != null && (
-                      <>
-                        <div>
-                          <p className="text-sm font-semibold text-success mb-2">{t('收入項目')}</p>
-                          <div className="space-y-2">
-                            <div className="flex justify-between text-sm">
-                              <span>{t('基本薪資')}</span>
-                              <span className="font-medium">{num(selected.baseSalary)}</span>
-                            </div>
-                            {selected.allowances
-                              .filter(a => !a.name.includes('（獎懲）'))
-                              .map((a, i) => (
-                                <div key={i} className="flex justify-between text-sm">
-                                  <span>{a.name}</span>
-                                  <span className="font-medium">{num(a.amount)}</span>
-                                </div>
-                              ))}
-                            {(selected.overtimeAmount ?? 0) > 0 && (
-                              <div className="flex justify-between text-sm">
-                                <span>
-                                  {t('加班費')}
-                                  {(selected.overtimeHours ?? 0) > 0 && (
-                                    <span className="text-muted-foreground ml-1">
-                                      ({t('{{h}} 小時', { h: selected.overtimeHours })})
-                                    </span>
-                                  )}
-                                </span>
-                                <span className="font-medium">{num(selected.overtimeAmount)}</span>
-                              </div>
-                            )}
-                            {selected.allowances.filter(a => a.name.includes('（獎懲）')).length > 0 && (
-                              <>
-                                <Separator className="my-1" />
-                                <p className="text-xs font-medium text-primary">{t('獎金（來自獎懲管理）')}</p>
-                                {selected.allowances
-                                  .filter(a => a.name.includes('（獎懲）'))
-                                  .map((a, i) => (
-                                    <div key={`bp-${i}`} className="flex justify-between text-sm">
-                                      <span className="flex items-center gap-1">
-                                        <Badge
-                                          variant="outline"
-                                          className="text-[10px] px-1 py-0 bg-success/10 text-success border-success/20"
-                                        >
-                                          {t('獎')}
-                                        </Badge>
-                                        {a.name.replace('（獎懲）', '')}
-                                      </span>
-                                      <span className="font-medium text-success">+{num(a.amount)}</span>
-                                    </div>
-                                  ))}
-                              </>
-                            )}
-                            <Separator />
-                            <div className="flex justify-between text-sm font-semibold">
-                              <span>{t('收入小計')}</span>
-                              <span className="text-success">{num(selected.totalEarnings ?? selected.grossSalary)}</span>
-                            </div>
-                          </div>
-                        </div>
-
-                        <Separator />
-
-                        <div>
-                          <p className="text-sm font-semibold text-destructive mb-2">{t('扣款項目')}</p>
-                          <div className="space-y-2">
-                            {selected.deductions
-                              .filter(d => !d.name.includes('（獎懲）'))
-                              .map((d, i) => (
-                                <div key={i} className="flex justify-between text-sm">
-                                  <span>{d.name}</span>
-                                  <span className="font-medium text-destructive">-{num(d.amount)}</span>
-                                </div>
-                              ))}
-                            {selected.deductions.filter(d => d.name.includes('（獎懲）')).length > 0 && (
-                              <>
-                                <Separator className="my-1" />
-                                <p className="text-xs font-medium text-primary">{t('罰款（來自獎懲管理）')}</p>
-                                {selected.deductions
-                                  .filter(d => d.name.includes('（獎懲）'))
-                                  .map((d, i) => (
-                                    <div key={`bp-d-${i}`} className="flex justify-between text-sm">
-                                      <span className="flex items-center gap-1">
-                                        <Badge
-                                          variant="outline"
-                                          className="text-[10px] px-1 py-0 bg-destructive/10 text-destructive border-destructive/20"
-                                        >
-                                          {t('罰')}
-                                        </Badge>
-                                        {d.name.replace('（獎懲）', '')}
-                                      </span>
-                                      <span className="font-medium text-destructive">-{num(d.amount)}</span>
-                                    </div>
-                                  ))}
-                              </>
-                            )}
-                            {selected.deductions.length === 0 && (
-                              <p className="text-sm text-muted-foreground">{t('無扣款項目')}</p>
-                            )}
-                            <Separator />
-                            <div className="flex justify-between text-sm font-semibold">
-                              <span>{t('扣款小計')}</span>
-                              <span className="text-destructive">
-                                -{num(selected.totalDeduction ?? selected.deduction)}
-                              </span>
-                            </div>
-                          </div>
-                        </div>
-
-                        <Separator />
-                      </>
-                    )}
-
-                    <div className="bg-primary/5 rounded-lg p-4">
-                      <div className="flex justify-between items-center">
-                        <span className="font-semibold text-foreground">{t('實發金額')}</span>
-                        <span className="text-2xl font-bold text-primary">HK$ {num(selected.netSalary)}</span>
-                      </div>
-                    </div>
-                    <div className="flex justify-between text-sm px-1">
-                      <span className="text-muted-foreground">{t('公司承擔（僱主供款）')}</span>
-                      <span className="font-medium text-accent-foreground">
-                        HK$ {num(selected.employerContribution)}
-                      </span>
-                    </div>
-                  </CardContent>
-                </Card>
-              ) : (
-                <Card>
-                  <CardContent className="p-12 text-center text-muted-foreground">
-                    <DollarSign className="h-12 w-12 mx-auto mb-4 opacity-30" />
-                    <p>{t('點擊左側員工查看發薪詳情')}</p>
-                  </CardContent>
-                </Card>
-              )}
-            </div>
-          </div>
-        </TabsContent>
-
-        <TabsContent value="info">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-lg">{t('基本資訊')}</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                {[
-                  { label: '薪資期間', value: record.period },
-                  { label: '發薪日期', value: record.payDate ?? '—' },
-                  { label: '發放群組', value: record.payrollGroup },
-                  { label: '主要支付方式', value: record.payMethod ? t(record.payMethod) : '—' },
-                  { label: '建立者', value: record.createUserName ?? '—' },
-                  { label: '終審人', value: record.approvedByName ?? '—' },
-                  { label: '備註', value: record.note ?? '—' }
-                ].map(item => (
-                  <div key={item.label} className="flex justify-between text-sm">
-                    <span className="text-muted-foreground">{t(item.label)}</span>
-                    <span className="font-medium">{item.value}</span>
-                  </div>
-                ))}
-              </CardContent>
-            </Card>
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-lg">{t('異動檢測')}</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-2">
-                {anomalies.length === 0 ? (
-                  <p className="text-sm text-muted-foreground">{t('本批次無環比異動。')}</p>
-                ) : (
-                  anomalies.map((a, i) => (
-                    <div
-                      key={i}
-                      className={`flex items-start gap-2 p-2 rounded-md border text-sm ${a.severity === 'warning' ? 'bg-warning/10 border-warning/20' : 'bg-primary/10 border-primary/20'}`}
-                    >
-                      {a.severity === 'warning' ? (
-                        <AlertTriangle className="h-4 w-4 mt-0.5 text-warning shrink-0" />
-                      ) : (
-                        <AlertCircle className="h-4 w-4 mt-0.5 text-primary shrink-0" />
-                      )}
-                      <div className="flex-1">
-                        <span className="font-medium">{a.name}</span>
-                        <span className="text-muted-foreground mx-1">·</span>
-                        <span className="text-muted-foreground">{a.department}</span>
-                        <Badge variant="outline" className="text-xs px-1 py-0 ml-1">
-                          {t(a.type)}
-                        </Badge>
-                        <p className="mt-0.5 text-muted-foreground">{a.description}</p>
-                      </div>
-                    </div>
-                  ))
-                )}
-              </CardContent>
-            </Card>
-          </div>
-        </TabsContent>
-
-        <TabsContent value="timeline">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-lg">{t('審批進度')}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-0">
-                  {steps.map((step, i) => (
-                    <div key={step.level} className="flex gap-4">
-                      <div className="flex flex-col items-center">
-                        <div
-                          className={`h-8 w-8 rounded-full flex items-center justify-center text-sm font-bold ${step.done ? 'bg-success text-success-foreground' : step.current ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground'}`}
-                        >
-                          {step.done ? <CheckCircle className="h-4 w-4" /> : step.level}
-                        </div>
-                        {i < steps.length - 1 && (
-                          <div className={`w-0.5 h-12 ${step.done ? 'bg-success/30' : 'bg-border'}`} />
-                        )}
-                      </div>
-                      <div className="pb-6">
-                        <p className={`font-semibold ${step.done ? 'text-foreground' : 'text-muted-foreground'}`}>
-                          {t(step.title)}
-                        </p>
-                        {step.current && (
-                          <Badge
-                            variant="outline"
-                            className="bg-primary/10 text-primary border-primary/20 text-xs mt-1"
-                          >
-                            {t('當前節點')}
-                          </Badge>
-                        )}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-lg">{t('審批日誌')}</CardTitle>
-              </CardHeader>
-              <CardContent className="p-0">
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead>{t('時間')}</TableHead>
-                      <TableHead>{t('操作')}</TableHead>
-                      <TableHead>{t('操作人')}</TableHead>
-                      <TableHead>{t('備註')}</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {logs.map(l => (
-                      <TableRow key={l.id}>
-                        <TableCell className="text-muted-foreground whitespace-nowrap text-xs">
-                          {l.time?.slice(0, 16)}
-                        </TableCell>
-                        <TableCell>
-                          <Badge variant="outline" className="text-xs">
-                            {t(l.action)}
-                          </Badge>
-                        </TableCell>
-                        <TableCell className="text-sm">
-                          {l.operator}
-                          <span className="text-xs text-muted-foreground block">{t(l.role)}</span>
-                        </TableCell>
-                        <TableCell className="text-muted-foreground text-xs max-w-[160px] truncate">
-                          {l.comment ?? '—'}
-                        </TableCell>
-                      </TableRow>
-                    ))}
-                    {logs.length === 0 && (
-                      <TableRow>
-                        <TableCell colSpan={4} className="text-center py-8 text-muted-foreground">
-                          {t('尚無審批記錄')}
-                        </TableCell>
-                      </TableRow>
-                    )}
-                  </TableBody>
-                </Table>
-              </CardContent>
-            </Card>
-          </div>
-        </TabsContent>
+        <ApprovalTimelineTab record={record} logs={logs} levelTitles={levelTitles} totalLevels={totalLevels} />
       </Tabs>
 
       <ApproveConfirmDialog
@@ -763,7 +820,7 @@ export default function PayrollDistDetail() {
           }
         }}
         batch={record}
-        levelTitle={levelTitles[Math.min(record.approvalLevel ?? 0, totalLevels - 1)]}
+        levelTitle={levelTitle}
         hasAnomaly={anomalies.length > 0}
         comment={approveComment}
         onCommentChange={setApproveComment}
@@ -781,7 +838,7 @@ export default function PayrollDistDetail() {
           }
         }}
         batch={record}
-        levelTitle={levelTitles[Math.min(record.approvalLevel ?? 0, totalLevels - 1)]}
+        levelTitle={levelTitle}
         employees={activeEmployees}
         targetId={reassignTo}
         onTargetChange={setReassignTo}
