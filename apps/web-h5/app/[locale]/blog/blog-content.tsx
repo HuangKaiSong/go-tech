@@ -42,7 +42,7 @@ const Blog = ({ initial }: { initial: BlogList }) => {
               onChange={e => search(e.target.value)}
               maxLength={50}
               placeholder={data.settings.searchPlaceholder}
-              className="w-full h-11 rounded-full bg-background text-foreground pl-9 pr-4 text-sm"
+              className="w-full h-11 rounded-full bg-background text-foreground placeholder:text-muted-foreground pl-9 pr-4 text-sm"
             />
           </div>
         </div>
@@ -55,7 +55,7 @@ const Blog = ({ initial }: { initial: BlogList }) => {
               aria-pressed={query.categoryId === c.id}
               key={c.id ?? 'all'}
               onClick={() => selectCategory(c.id)}
-              className={`shrink-0 px-4 py-2 rounded-full text-sm font-medium border transition-colors ${query.categoryId === c.id ? 'bg-primary text-primary-foreground border-primary' : 'border-border text-muted-foreground hover:text-foreground'}`}
+              className={`shrink-0 px-4 py-2 rounded-full text-sm font-medium border transition-colors ${query.categoryId === c.id ? 'bg-primary text-black border-primary' : 'border-border text-muted-foreground hover:text-foreground'}`}
             >
               {c.name}
             </button>
@@ -70,7 +70,7 @@ const Blog = ({ initial }: { initial: BlogList }) => {
         {error && (
           <div role="alert" className="mb-4 rounded-lg border border-destructive p-4">
             <p>{error}</p>
-            <button onClick={retry} className="text-primary underline mt-2">
+            <button onClick={retry} className="text-foreground underline decoration-primary underline-offset-4 mt-2">
               重新載入
             </button>
           </div>
@@ -87,7 +87,7 @@ const Blog = ({ initial }: { initial: BlogList }) => {
               className="group grid md:grid-cols-5 gap-0 rounded-2xl overflow-hidden border border-border shadow-sm hover:shadow-xl transition-all mb-10"
             >
               <div className="md:col-span-2 min-h-48 bg-gradient-to-br from-primary to-primary/60 p-8 flex flex-col justify-between text-primary-foreground">
-                <span className="text-xs font-semibold bg-background/20 rounded-full px-3 py-1 w-fit">
+                <span className="text-xs font-semibold bg-primary text-black rounded-full px-3 py-1 w-fit">
                   {featured.isFeatured ? '精選 · ' : ''}
                   {featured.category}
                 </span>
@@ -95,11 +95,11 @@ const Blog = ({ initial }: { initial: BlogList }) => {
               </div>
               <div className="md:col-span-3 p-6 md:p-8 bg-card">
                 <Meta date={featured.displayDate} readMin={featured.readMin} />
-                <h2 className="mt-3 text-2xl font-bold text-foreground group-hover:text-primary transition-colors">
+                <h2 className="mt-3 text-2xl font-bold text-foreground group-hover:underline decoration-primary underline-offset-4">
                   {featured.title}
                 </h2>
                 <p className="mt-3 text-muted-foreground leading-relaxed">{featured.excerpt}</p>
-                <span className="mt-5 inline-flex items-center gap-1 text-primary font-semibold">
+                <span className="mt-5 inline-flex items-center gap-1 text-foreground font-semibold">
                   閱讀全文 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </span>
               </div>
@@ -113,10 +113,10 @@ const Blog = ({ initial }: { initial: BlogList }) => {
                   href={`/blog/${p.slug}`}
                   className="group flex flex-col rounded-xl border border-border bg-card p-6 hover:border-primary hover:shadow-lg hover:-translate-y-1 transition-all"
                 >
-                  <span className="text-xs font-semibold text-primary bg-primary/10 rounded-full px-3 py-1 w-fit">
+                  <span className="text-xs font-semibold text-foreground bg-primary/10 rounded-full px-3 py-1 w-fit">
                     {p.category}
                   </span>
-                  <h3 className="mt-4 text-lg font-bold text-foreground group-hover:text-primary transition-colors">
+                  <h3 className="mt-4 text-lg font-bold text-foreground group-hover:underline decoration-primary underline-offset-4">
                     {p.title}
                   </h3>
                   <p className="mt-2 text-sm text-muted-foreground leading-relaxed flex-1">{p.excerpt}</p>
@@ -150,7 +150,10 @@ const Blog = ({ initial }: { initial: BlogList }) => {
           </nav>
         )}
         {!loading && !error && query.page > pages && (
-          <button onClick={() => selectPage(1)} className="block mx-auto text-primary underline">
+          <button
+            onClick={() => selectPage(1)}
+            className="block mx-auto text-foreground underline decoration-primary underline-offset-4"
+          >
             返回第一頁
           </button>
         )}

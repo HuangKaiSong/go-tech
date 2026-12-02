@@ -24,11 +24,11 @@ const SystemFeatures = async ({ searchParams }: { searchParams: Promise<{ produc
       <main data-product={product}>
         <HeroSection initialBlocks={blocks} page="system-features" renderOnly="hero" />
 
-        <section id="system-overview" aria-labelledby="system-overview-title" className="py-16 md:py-24 bg-[#FFF9F3]">
+        <section id="system-overview" aria-labelledby="system-overview-title" className="py-16 md:py-24 bg-primary/5">
           <div className="container mx-auto px-4">
             <div className="max-w-6xl mx-auto">
               <div className="text-center mb-14">
-                <span className="inline-block text-sm font-medium tracking-widest text-[#F5734A] uppercase mb-3">
+                <span className="inline-block text-sm font-medium tracking-widest text-foreground uppercase mb-3">
                   System Overview
                 </span>
                 <h2 id="system-overview-title" className="text-3xl md:text-4xl font-bold text-foreground mb-4">
@@ -44,19 +44,16 @@ const SystemFeatures = async ({ searchParams }: { searchParams: Promise<{ produc
                 {c.modules.map((m, i) => (
                   <div
                     key={m.title}
-                    className="group relative bg-white rounded-3xl p-8 border border-transparent hover:border-[#F5734A]/30 hover:shadow-xl transition-all duration-300 flex flex-col"
+                    className="group relative bg-card rounded-3xl p-8 border border-border hover:border-primary/40 hover:shadow-xl transition-all duration-300 flex flex-col"
                   >
-                    <div className="absolute top-6 right-6 text-xs font-semibold tracking-wider text-[#F5734A]/50 uppercase">
+                    <div className="absolute top-6 right-6 text-xs font-semibold tracking-wider text-primary/50 uppercase">
                       {String(i + 1).padStart(2, '0')}
                     </div>
-                    <div
-                      className="w-14 h-14 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform"
-                      style={{ backgroundColor: '#FFEEDF' }}
-                    >
-                      <m.icon className="w-7 h-7" style={{ color: '#F5734A' }} strokeWidth={1.8} aria-hidden="true" />
+                    <div className="w-14 h-14 rounded-2xl flex items-center justify-center mb-6 bg-primary/10 text-primary group-hover:scale-110 transition-transform">
+                      <m.icon className="w-7 h-7" strokeWidth={1.8} aria-hidden="true" />
                     </div>
-                    <div className="text-xs font-semibold tracking-widest text-[#F5734A] uppercase mb-2">{m.tag}</div>
-                    <h3 className="text-2xl font-bold text-foreground mb-3">
+                    <div className="text-xs font-semibold tracking-widest text-primary uppercase mb-2">{m.tag}</div>
+                    <h3 className="text-2xl font-bold text-card-foreground mb-3">
                       <DynamicText text={m.title} />
                     </h3>
                     <p className="text-sm text-muted-foreground leading-relaxed mb-5">
@@ -64,13 +61,8 @@ const SystemFeatures = async ({ searchParams }: { searchParams: Promise<{ produc
                     </p>
                     <ul className="mt-auto grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 pt-5 border-t border-border/60">
                       {m.points.map(p => (
-                        <li key={p} className="flex items-center gap-2 text-sm text-foreground/80">
-                          <CheckCircle2
-                            className="w-4 h-4 shrink-0"
-                            style={{ color: '#F5734A' }}
-                            strokeWidth={2}
-                            aria-hidden="true"
-                          />
+                        <li key={p} className="flex items-center gap-2 text-sm text-card-foreground/80">
+                          <CheckCircle2 className="w-4 h-4 shrink-0 text-primary" strokeWidth={2} aria-hidden="true" />
                           <DynamicText text={p} />
                         </li>
                       ))}
@@ -82,11 +74,8 @@ const SystemFeatures = async ({ searchParams }: { searchParams: Promise<{ produc
               {/* Key Metrics Strip */}
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
                 {c.metrics.map(m => (
-                  <div
-                    key={m.label}
-                    className="bg-white/70 rounded-2xl px-5 py-6 text-center border border-[#F5734A]/10"
-                  >
-                    <div className="text-2xl md:text-3xl font-bold mb-1" style={{ color: '#F5734A' }}>
+                  <div key={m.label} className="bg-card rounded-2xl px-5 py-6 text-center border border-primary/15">
+                    <div className="text-2xl md:text-3xl font-bold text-primary mb-1">
                       <DynamicText text={m.value} />
                     </div>
                     <div className="text-xs text-muted-foreground leading-relaxed">
@@ -97,18 +86,15 @@ const SystemFeatures = async ({ searchParams }: { searchParams: Promise<{ produc
               </div>
 
               {/* Platform Benefits */}
-              <div className="bg-white rounded-3xl p-8 md:p-12 shadow-sm">
+              <div className="bg-card rounded-3xl border border-border p-8 md:p-12 shadow-sm">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                   {c.benefits.map(b => (
                     <div key={b.title} className="flex items-start gap-4">
-                      <div
-                        className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0"
-                        style={{ backgroundColor: '#FFEEDF' }}
-                      >
-                        <b.icon className="w-6 h-6" style={{ color: '#F5734A' }} strokeWidth={1.8} aria-hidden="true" />
+                      <div className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 bg-primary/10 text-primary">
+                        <b.icon className="w-6 h-6" strokeWidth={1.8} aria-hidden="true" />
                       </div>
                       <div>
-                        <h4 className="text-base font-bold text-foreground mb-1">
+                        <h4 className="text-base font-bold text-card-foreground mb-1">
                           <DynamicText text={b.title} />
                         </h4>
                         <p className="text-sm text-muted-foreground leading-relaxed">
@@ -149,9 +135,9 @@ const SystemFeatures = async ({ searchParams }: { searchParams: Promise<{ produc
                     <ul className="grid grid-cols-2 md:grid-cols-3 gap-6 md:gap-8">
                       {group.items.map(feature => (
                         <li key={feature.label} className="group flex flex-col items-start rounded-2xl">
-                          <div className="w-full aspect-4/3 rounded-2xl flex items-center justify-center mb-4 bg-[#F9F9F9] transition-colors duration-300 group-hover:bg-[#FFEEDF]">
+                          <div className="w-full aspect-4/3 rounded-2xl flex items-center justify-center mb-4 bg-muted transition-colors duration-300 group-hover:bg-primary/10">
                             <feature.icon
-                              className="w-20 h-20 text-[#F5734A] transition-transform duration-300 group-hover:scale-110"
+                              className="w-20 h-20 text-primary transition-transform duration-300 group-hover:scale-110"
                               strokeWidth={1.5}
                               aria-hidden="true"
                             />

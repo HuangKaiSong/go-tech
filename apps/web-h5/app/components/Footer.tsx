@@ -34,7 +34,7 @@ const Footer = () => {
   const t = useTranslations('Footer');
 
   return (
-    <footer className="bg-[hsl(220_20%_20%)] text-background pt-10 pb-6 md:py-12">
+    <footer className="site-footer bg-[hsl(220_20%_20%)] text-white pt-10 pb-6 md:py-12">
       <div className="w-full max-w-350 mx-auto px-5 md:px-4">
         <div className="grid md:grid-cols-4 gap-8 mb-8">
           <div className="text-center md:text-left">
@@ -44,10 +44,10 @@ const Footer = () => {
               </div>
               <span className="text-lg font-bold">GO-TECHS</span>
             </div>
-            <p className="text-background/70 text-sm mb-4">
+            <p className="text-white/70 text-sm mb-4">
               <DynamicText text="專業租務管理系統" />
             </p>
-            <ul className="md:hidden inline-flex flex-col items-start gap-2 text-sm text-background/70">
+            <ul className="md:hidden inline-flex flex-col items-start gap-2 text-sm text-white/70">
               <li className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-primary" />
                 <span>+852 5971 1918</span>
@@ -63,13 +63,13 @@ const Footer = () => {
             </ul>
           </div>
 
-          <div className="md:col-span-3 grid grid-cols-3 gap-4 md:gap-8 border-t border-background/15 pt-6 md:border-0 md:pt-0">
+          <div className="md:col-span-3 grid grid-cols-3 gap-4 md:gap-8 border-t border-white/15 pt-6 md:border-0 md:pt-0">
             {groups.map(g => (
               <div key={g.title} className="text-center md:text-left">
                 <h4 className="font-semibold mb-3 md:mb-4">
                   <DynamicText text={g.title} />
                 </h4>
-                <ul className="space-y-2 text-sm text-background/70">
+                <ul className="space-y-2 text-sm text-white/70">
                   {g.links.map(([label, to]) => (
                     <li key={label}>
                       <Link
@@ -86,7 +86,7 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="border-t border-background/20 pt-5 md:pt-8 flex flex-col-reverse md:flex-row justify-between items-center gap-3 text-xs md:text-sm text-background/50">
+        <div className="border-t border-white/20 pt-5 md:pt-8 flex flex-col-reverse md:flex-row justify-between items-center gap-3 text-xs md:text-sm text-white/50">
           <p>
             <DynamicText text="© 2024 GO-TECHS 版權所有" />
           </p>

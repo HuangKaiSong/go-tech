@@ -5,9 +5,8 @@
   --card: 0 0% 100%;
   --card-foreground: 220 20% 20%;
   --muted: 30 10% 96%;
-  --muted-foreground: 220 10% 50%;
+  --muted-foreground: 25 5.3% 44.7%;
   --border: 220 13% 91%;
-  --primary: 24 95% 53%;
   --primary-foreground: 0 0% 100%;
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));

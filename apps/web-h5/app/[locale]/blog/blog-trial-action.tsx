@@ -11,7 +11,13 @@ export default function BlogTrialAction() {
   const { product } = useProductSelection();
   const hasTenant = isLoggedIn && filterTenantsByBizCode(tenants, product).length > 0;
   return (
-    <TrialAction className={buttonVariants({ variant: 'trial', size: 'lg' })}>
+    <TrialAction
+      className={buttonVariants({
+        variant: 'trial',
+        size: 'lg',
+        className: '[--primary-foreground:0_0%_0%]'
+      })}
+    >
       {hasTenant ? '立即使用' : '立即開始14天免費試用'}
     </TrialAction>
   );

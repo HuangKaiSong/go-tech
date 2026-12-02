@@ -279,7 +279,7 @@ const FeedbackContent = ({ categoriesFromDB, featureCompleted, language }: Props
                   onClick={() => toggleLike(f.id)}
                   className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border text-xs font-medium transition-colors ${
                     liked
-                      ? 'bg-primary border-primary text-primary-foreground'
+                      ? 'bg-primary text-black border-primary'
                       : 'bg-white border-stone-200 text-stone-600 hover:border-stone-900 hover:text-stone-900'
                   }`}
                 >
@@ -351,7 +351,7 @@ const FeedbackContent = ({ categoriesFromDB, featureCompleted, language }: Props
                   value={commentDraft[f.id] || ''}
                   onChange={e => setCommentDraft(d => ({ ...d, [f.id]: e.target.value }))}
                   onKeyDown={e => e.key === 'Enter' && sendComment(f.id)}
-                  className="bg-white border-stone-200"
+                  className="bg-white text-stone-900 placeholder:text-stone-600 border-stone-500"
                 />
                 <Button
                   aria-live="polite"
@@ -437,7 +437,7 @@ const FeedbackContent = ({ categoriesFromDB, featureCompleted, language }: Props
               value={search}
               onChange={e => setSearch(e.target.value)}
               placeholder={searchPlaceholder}
-              className="pl-12 h-12 border-stone-200 rounded-md"
+              className="pl-12 h-12 bg-card text-foreground  border-stone-200 rounded-md"
             />
           </div>
         </div>

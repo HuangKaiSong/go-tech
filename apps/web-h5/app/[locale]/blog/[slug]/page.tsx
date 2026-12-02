@@ -36,12 +36,12 @@ const BlogPost = async ({ params }: Props) => {
           <Link
             scroll
             href="/blog"
-            className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-primary mb-6"
+            className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:underline decoration-primary underline-offset-4 mb-6"
           >
             <ArrowLeft className="w-4 h-4" /> 返回博客
           </Link>
           <article>
-            <span className="text-xs font-semibold text-primary bg-primary/10 rounded-full px-3 py-1">
+            <span className="text-xs font-semibold text-foreground bg-primary/10 rounded-full px-3 py-1">
               {post.category}
             </span>
             <h1 className="mt-4 text-3xl md:text-4xl font-bold text-foreground leading-tight">{post.title}</h1>
@@ -81,13 +81,13 @@ const BlogPost = async ({ params }: Props) => {
                 </span>
               ))}
             </div>
-            <div className="mt-8 flex gap-2 rounded-lg bg-muted p-4 text-xs text-muted-foreground">
+            <div className="mt-8 flex gap-2 rounded-lg bg-muted p-4 text-xs text-foreground/80">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               本文內容僅供一般參考，不構成法律意見。具體要求請以政府最新公布及專業意見為準。
             </div>
             <div className="mt-10 rounded-2xl bg-primary/10 border border-primary/30 p-6 md:p-8 text-center">
               <h3 className="text-xl font-bold text-foreground mb-2">{settings.promotionTitle}</h3>
-              <p className="text-muted-foreground mb-5">{settings.promotionDescription}</p>
+              <p className="text-foreground/80 mb-5">{settings.promotionDescription}</p>
               <BlogTrialAction />
             </div>
           </article>
@@ -101,7 +101,7 @@ const BlogPost = async ({ params }: Props) => {
                 href={`/blog/${p.slug}`}
                 className="rounded-xl border border-border bg-card p-4 hover:border-primary transition-colors"
               >
-                <span className="text-[11px] text-primary font-semibold">{p.category}</span>
+                <span className="text-[11px] text-foreground font-semibold">{p.category}</span>
                 <p className="mt-1 text-sm font-semibold text-foreground line-clamp-2">{p.title}</p>
               </Link>
             ))}

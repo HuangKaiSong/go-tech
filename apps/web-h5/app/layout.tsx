@@ -52,7 +52,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       <body className="w-full">
         <div aria-hidden="true" dangerouslySetInnerHTML={{ __html: svgSpriteHtml }} />
         <RuntimeConfigProvider initial={initialConfig}>
-          <ThemeProvider attribute="class" enableSystem={false}>
+          <ThemeProvider attribute="class" enableSystem enableColorScheme storageKey="go-techs-theme">
             {children}
           </ThemeProvider>
         </RuntimeConfigProvider>

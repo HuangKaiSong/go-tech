@@ -52,15 +52,15 @@ const FreeTrial = () => {
 
             <div className="grid md:grid-cols-2 gap-8">
               {/* Benefits */}
-              <div className="bg-primary/5 rounded-lg p-8">
-                <h2 className="text-xl font-bold text-gray-700 mb-6">
+              <div className="bg-primary/5 border border-primary/20 rounded-lg p-8">
+                <h2 className="text-xl font-bold text-foreground mb-6">
                   <DynamicText text="試用包含" />
                 </h2>
                 <ul className="space-y-4">
                   {trialBenefits.map((benefit, index) => (
                     <li key={index} className="flex items-center gap-3">
                       <CheckCircle className="w-5 h-5 text-primary shrink-0" />
-                      <span className="text-gray-700">
+                      <span className="text-foreground">
                         <DynamicText text={benefit} />
                       </span>
                     </li>
@@ -69,70 +69,77 @@ const FreeTrial = () => {
               </div>
 
               {/* Form */}
-              <div className="bg-white rounded-lg shadow-lg p-8">
-                <h2 className="text-xl font-bold text-gray-700 mb-6">
+              <div className="bg-card text-card-foreground border border-border rounded-lg shadow-lg p-8">
+                <h2 className="text-xl font-bold mb-6">
                   <DynamicText text="填寫資料" />
                 </h2>
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                    <label htmlFor="trial-name" className="block text-sm font-medium mb-1">
                       <DynamicText text="姓名" /> <span className="text-primary">*</span>
                     </label>
                     <Input
+                      id="trial-name"
                       name="name"
                       value={formData.name}
                       onChange={handleChange}
                       placeholder={namePlaceholder}
                       required
-                      className="h-11"
+                      className="h-11 border-muted-foreground/80"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                    <label htmlFor="trial-email" className="block text-sm font-medium mb-1">
                       <DynamicText text="電子郵箱" /> <span className="text-primary">*</span>
                     </label>
                     <Input
+                      id="trial-email"
                       name="email"
                       type="email"
                       value={formData.email}
                       onChange={handleChange}
                       placeholder={emailPlaceholder}
                       required
-                      className="h-11"
+                      className="h-11 border-muted-foreground/80"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                    <label htmlFor="trial-phone" className="block text-sm font-medium mb-1">
                       <DynamicText text="聯繫電話" /> <span className="text-primary">*</span>
                     </label>
                     <Input
+                      id="trial-phone"
                       name="phone"
                       type="tel"
                       value={formData.phone}
                       onChange={handleChange}
                       placeholder={phonePlaceholder}
                       required
-                      className="h-11"
+                      className="h-11 border-muted-foreground/80"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                    <label htmlFor="trial-company" className="block text-sm font-medium mb-1">
                       <DynamicText text="公司名稱" />
                     </label>
                     <Input
+                      id="trial-company"
                       name="company"
                       value={formData.company}
                       onChange={handleChange}
                       placeholder={companyPlaceholder}
-                      className="h-11"
+                      className="h-11 border-muted-foreground/80"
                     />
                   </div>
 
                   <div className="pt-4">
-                    <Button type="submit" className="w-full h-12 text-lg">
+                    <Button
+                      type="submit"
+                      className="w-full h-12 text-lg bg-primary text-black hover:bg-primary active:bg-primary"
+                    >
                       <DynamicText text="開始免費試用" />
                     </Button>
                   </div>

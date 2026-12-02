@@ -3,13 +3,15 @@
 @import './view-mode.css';
 @import '@go-tech/manual-content/styles.css';
 
-@plugin '@go-tech/tailwind-plugin' {
-  color: 'orange';
-}
+@plugin '../tailwind-theme.mts';
 
 @source "../../../packages/web/ui/shadcn/src/**/*.{ts,tsx}";
 @source "../../../packages/ui/src/**/*.{ts,tsx}";
 @source "../../../packages/web/package-ui/src/**/*.{ts,tsx}";
+
+@theme {
+  --color-site-header: hsl(20 14.3% 4.1%);
+}
 
 /* 应用本地品牌色，配合 bg-[hsl(var(--whatsapp))] 使用 */
 :root {

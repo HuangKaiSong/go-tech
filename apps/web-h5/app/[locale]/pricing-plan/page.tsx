@@ -55,7 +55,7 @@ const PricingPlan = ({ pricingCatalog }: { pricingCatalog: Record<PackageBizCode
               aria-selected={product === 'pms'}
               onClick={() => selectProduct('pms')}
               className={`inline-flex items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold transition-colors ${
-                product === 'pms' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
+                product === 'pms' ? 'bg-primary text-black' : 'text-muted-foreground hover:text-foreground'
               }`}
             >
               <Building2 className="h-4 w-4" aria-hidden="true" />
@@ -67,7 +67,7 @@ const PricingPlan = ({ pricingCatalog }: { pricingCatalog: Record<PackageBizCode
               aria-selected={product === 'hr'}
               onClick={() => selectProduct('hr')}
               className={`inline-flex items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold transition-colors ${
-                product === 'hr' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
+                product === 'hr' ? 'bg-primary text-black' : 'text-muted-foreground hover:text-foreground'
               }`}
             >
               <Users className="h-4 w-4" aria-hidden="true" />

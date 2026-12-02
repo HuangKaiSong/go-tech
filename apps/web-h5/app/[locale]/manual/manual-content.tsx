@@ -30,7 +30,7 @@ const Manual = ({ data }: { data: ManualPublicData }) => {
 
   return (
     <div className="flex-1 flex flex-col bg-background">
-      <section className="pt-12 md:pt-11 pb-14 bg-primary text-primary-foreground">
+      <section className="pt-12 md:pt-11 pb-14 bg-primary text-black">
         <div className="container mx-auto px-4 text-center">
           <h1 className="text-3xl md:text-5xl font-bold mb-3">{settings.title}</h1>
           <p className="opacity-90 mb-6">{settings.subtitle}</p>
@@ -42,7 +42,7 @@ const Manual = ({ data }: { data: ManualPublicData }) => {
               onChange={e => setQ(e.target.value)}
               maxLength={50}
               placeholder={settings.searchPlaceholder}
-              className="w-full h-12 rounded-full bg-background text-foreground pl-12 pr-4 shadow-lg"
+              className="w-full h-12 rounded-full bg-background text-foreground placeholder:text-muted-foreground pl-12 pr-4 shadow-lg"
             />
           </div>
         </div>
@@ -69,7 +69,7 @@ const Manual = ({ data }: { data: ManualPublicData }) => {
                     <div>
                       <h3 className="font-bold text-foreground">{c.name}</h3>
                       <p className="text-sm text-muted-foreground mt-1">{c.desc}</p>
-                      <p className="text-xs text-primary mt-2">{count} 篇指南</p>
+                      <p className="text-xs text-muted-foreground mt-2">{count} 篇指南</p>
                     </div>
                   </button>
                 );
@@ -108,7 +108,10 @@ const Manual = ({ data }: { data: ManualPublicData }) => {
               <p className="text-sm text-muted-foreground">{settings.supportDescription}</p>
             </div>
           </div>
-          <Link href="/feedback" className="px-5 py-2.5 rounded-full bg-primary text-primary-foreground font-semibold">
+          <Link
+            href="/feedback"
+            className="px-5 py-2.5 rounded-full bg-primary text-black font-semibold hover:bg-primary active:bg-primary"
+          >
             {settings.supportButton}
           </Link>
         </div>

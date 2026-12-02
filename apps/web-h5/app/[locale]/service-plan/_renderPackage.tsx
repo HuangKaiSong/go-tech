@@ -51,7 +51,7 @@ export default function Page({ packages, product }: { packages: ExtendedPackages
               aria-selected={product === 'pms'}
               onClick={() => router.replace('/service-plan?product=pms')}
               className={`flex items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold transition-colors ${
-                product === 'pms' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
+                product === 'pms' ? 'bg-primary text-black' : 'text-muted-foreground hover:text-foreground'
               }`}
             >
               <Building2 className="h-4 w-4" aria-hidden="true" />
@@ -63,7 +63,7 @@ export default function Page({ packages, product }: { packages: ExtendedPackages
               aria-selected={product === 'hr'}
               onClick={() => router.replace('/service-plan?product=hr')}
               className={`flex items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold transition-colors ${
-                product === 'hr' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
+                product === 'hr' ? 'bg-primary text-black' : 'text-muted-foreground hover:text-foreground'
               }`}
             >
               <Users className="h-4 w-4" aria-hidden="true" />

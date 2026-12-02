@@ -249,7 +249,7 @@ const CategoryContent = ({ activeCat, categoriesForPage, featuresFromDB, languag
                   value={commentDraft[f.id] || ''}
                   onChange={e => setCommentDraft(d => ({ ...d, [f.id]: e.target.value }))}
                   onKeyDown={e => e.key === 'Enter' && sendComment(f.id)}
-                  className="bg-white border-stone-200"
+                  className="bg-white text-stone-900 placeholder:text-stone-600 border-stone-500"
                 />
                 <Button
                   aria-live="polite"
@@ -288,7 +288,7 @@ const CategoryContent = ({ activeCat, categoriesForPage, featuresFromDB, languag
         </button>
 
         <div className="mb-10 pb-8 border-b border-stone-200">
-          <span className="text-[11px] uppercase tracking-[0.3em] text-stone-400">Topic</span>
+          <span className="text-[11px] uppercase tracking-[0.3em] text-stone-600">Topic</span>
           <h2 style={SERIF} className="text-4xl md:text-5xl text-stone-900 mt-1">
             <DynamicText text={activeCat} />
           </h2>
@@ -300,7 +300,7 @@ const CategoryContent = ({ activeCat, categoriesForPage, featuresFromDB, languag
         <div className="grid lg:grid-cols-[220px_1fr] gap-10 lg:gap-14">
           {/* Sidebar */}
           <aside className="lg:sticky lg:top-28 self-start">
-            <p className="text-[11px] uppercase tracking-[0.25em] text-stone-400 mb-4">
+            <p className="text-[11px] uppercase tracking-[0.25em] text-stone-600 mb-4">
               <DynamicText text={activeCat} /> · <DynamicText text="建議分類" />
             </p>
             <nav className="space-y-1 border-l border-stone-200">
@@ -313,7 +313,7 @@ const CategoryContent = ({ activeCat, categoriesForPage, featuresFromDB, languag
                 }`}
               >
                 <DynamicText text="所有建議" />
-                <span className="block text-[11px] text-stone-400">
+                <span className="block text-[11px] text-stone-600">
                   {countByCat[activeCat] || 0} <DynamicText text="建議" />
                 </span>
               </button>
@@ -330,7 +330,7 @@ const CategoryContent = ({ activeCat, categoriesForPage, featuresFromDB, languag
                     }`}
                   >
                     <DynamicText text={s} />
-                    <span className="block text-[11px] text-stone-400">
+                    <span className="block text-[11px] text-stone-600">
                       {countBySub[s] || 0} <DynamicText text="建議" />
                     </span>
                   </button>
@@ -383,7 +383,7 @@ const CategoryContent = ({ activeCat, categoriesForPage, featuresFromDB, languag
                       <span className="block">
                         <DynamicText text={c.name} />
                       </span>
-                      <span className="block text-[10px] text-stone-400">
+                      <span className="block text-[10px] text-stone-600">
                         {countByCat[c.name] || 0} <DynamicText text="建議" />
                       </span>
                     </button>
@@ -396,12 +396,12 @@ const CategoryContent = ({ activeCat, categoriesForPage, featuresFromDB, languag
           {/* Main list */}
           <div className="min-w-0">
             <div className="relative mb-5">
-              <Search className="w-4 h-4 text-stone-400 absolute left-4 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-stone-600 absolute left-4 top-1/2 -translate-y-1/2" />
               <Input
                 value={innerSearch}
                 onChange={e => setInnerSearch(e.target.value)}
                 placeholder={searchPlaceholder}
-                className="pl-11 h-11 bg-white border-stone-200 rounded-md"
+                className="pl-11 h-11 bg-white text-stone-900 placeholder:text-stone-600 border-stone-500 rounded-md"
               />
             </div>
 
@@ -414,7 +414,7 @@ const CategoryContent = ({ activeCat, categoriesForPage, featuresFromDB, languag
                     className={`pb-3 -mb-[13px] text-[11px] uppercase tracking-[0.25em] font-semibold border-b-2 transition-colors ${
                       tab === t
                         ? 'text-stone-900 border-primary'
-                        : 'text-stone-400 border-transparent hover:text-stone-600'
+                        : 'text-stone-600 border-transparent hover:text-stone-900'
                     }`}
                   >
                     <DynamicText text={t === 'active' ? '建議列表' : '已完成'} />
@@ -476,7 +476,7 @@ const CategoryContent = ({ activeCat, categoriesForPage, featuresFromDB, languag
                         <DynamicText text={f.title} />
                       </h3>
                       <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 mt-1.5 mb-3 text-xs text-stone-500">
-                        <span className="text-primary font-medium">GO-TECHS Manager</span>
+                        <span className="text-stone-900 font-medium">GO-TECHS Manager</span>
                         <span className="text-stone-300">·</span>
                         <span>{formatDate(f.shippedAt!, language)}</span>
                         <span className="inline-flex items-center gap-1.5 px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest rounded-full border border-emerald-100 bg-emerald-50 text-emerald-700">
