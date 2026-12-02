@@ -146,7 +146,7 @@ catalogs:
     simple-git-hooks: ^2.13.1
     tsdown: ^0.18.2
     tsx: ^4.21.0
-    turbo: ^2.7.1
+    turbo: ^2.11.13
     typed-css-modules: ^0.9.1
     unplugin-auto-import: ^20.3.0
     unplugin-icons: ^22.5.0
