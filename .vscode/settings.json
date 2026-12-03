@@ -96,6 +96,7 @@
   "i18n-ally.extract.targetPickingStrategy": "most-similar",
   "i18n-ally.ignoreFiles": [ "**/index.ts" ],
   "i18n-ally.translate.engines": [ "deepl", "google" ],
+  "i18n-ally.extract.autoDetect": false,
   "i18n-ally.parsers.typescript.compilerOptions": {
     "ignoreDeprecations": "6.0",
     "moduleResolution": "node",
