@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { useState } from 'react';
 import Link from '@/app/components/Link';
 
+import { useKeyPress } from 'ahooks';
 import { Eye, EyeOff, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
@@ -88,6 +89,10 @@ const Login = () => {
       setIsLoading(false);
     }
   };
+
+  useKeyPress('enter', handleSubmit, {
+    events: ['keydown']
+  });
 
   return (
     <div className="min-h-screen relative flex items-center justify-center p-4">
