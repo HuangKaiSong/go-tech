@@ -2,9 +2,10 @@
 
 import { useCountDown } from '@go-tech/hooks';
 import { Button, Input, toast } from '@go-tech/web-ui';
+import { useKeyPress } from 'ahooks';
 import { CircleAlert, X } from 'lucide-react';
 import Image from 'next/image';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import z from 'zod';
 import { DynamicText } from '@/app/components/DynamicI18nText.client';
 import Link from '@/app/components/Link';
@@ -23,6 +24,10 @@ const inputClassNames = {
 
 const ForgetPassword = () => {
   const router = useProgressRouter();
+  const formRef = useRef<HTMLFormElement>(null);
+  const verificationCodeInput = useRef<HTMLInputElement>(null);
+  const passwordInput = useRef<HTMLInputElement>(null);
+  const confirmPasswordInput = useRef<HTMLInputElement>(null);
   const [formData, setFormData] = useState({
     account: '',
     verificationCode: '',
@@ -32,6 +37,10 @@ const ForgetPassword = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [isSendingCode, setIsSendingCode] = useState(false);
   const [step, setStep] = useState(0);
+
+  useEffect(() => {
+    if (step === 1) passwordInput.current?.focus();
+  }, [step]);
 
   const codeSentMsg = useBatchTranslation('驗證碼已發送至您的郵箱');
   const codeFailMsg = useBatchTranslation('驗證碼發送失敗，請稍後再試');
@@ -89,15 +98,14 @@ const ForgetPassword = () => {
     }
   });
 
-  const isCodeButtonDisabled = isSendingCode || countdown > 0 || !formData.account;
+  const isCodeButtonDisabled = isSendingCode || targetDate !== undefined || !formData.account;
 
   const handleChange = (field: string) => (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData(prev => ({ ...prev, [field]: e.target.value }));
   };
 
   const handleSendCode = async () => {
-    // 倒计时中不允许再次发送
-    if (countdown > 0 || isSendingCode) return;
+    if (isCodeButtonDisabled) return;
 
     const result = sendCodeSchema.safeParse(formData);
 
@@ -118,6 +126,7 @@ const ForgetPassword = () => {
       if (fetchResult?.code === 200) {
         toast.success(codeSentMsg);
         setTargetDate(Date.now() + 60 * 1000);
+        verificationCodeInput.current?.focus();
         return;
       }
       throw new Error(codeFailMsg);
@@ -131,6 +140,7 @@ const ForgetPassword = () => {
 
   const handlePrevSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isLoading) return;
 
     const result = verificationCodeSchema.safeParse(formData);
 
@@ -167,7 +177,7 @@ const ForgetPassword = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (step === 0) return;
+    if (step === 0 || isLoading) return;
 
     const result = forgetPwdVerifySchema.safeParse(formData);
 
@@ -216,6 +226,23 @@ const ForgetPassword = () => {
     }
   };
 
+  useKeyPress(
+    event => event.key === 'Enter',
+    event => {
+      const input = event.target;
+      // Safari can report Enter before the IME has finished handling it.
+      if (!(input instanceof HTMLInputElement) || event.isComposing || event.keyCode === 229) return;
+
+      event.preventDefault();
+      if (event.repeat) return;
+
+      if (input.name === 'account') return handleSendCode();
+      if (input === passwordInput.current) confirmPasswordInput.current?.focus();
+      else input.form?.requestSubmit();
+    },
+    { target: formRef }
+  );
+
   let sendCodeLabel = sendCodeText;
   if (isSendingCode) sendCodeLabel = sendingText;
   else if (countdown > 0) sendCodeLabel = `${Math.ceil(countdown / 1000)}s ${retrySuffix}`;
@@ -255,13 +282,15 @@ const ForgetPassword = () => {
             <DynamicText text="請輸入註冊時使用的電子郵箱以接收驗證碼。" />
           </p>
         )}
-        <form onSubmit={step === 1 ? handleSubmit : handlePrevSubmit} className="space-y-4">
+        <form ref={formRef} onSubmit={step === 1 ? handleSubmit : handlePrevSubmit} className="space-y-4">
           {step === 1 ? (
             <>
               <div className="flex items-center gap-2">
                 <span className="text-destructive">*</span>
                 <Input
+                  ref={passwordInput}
                   type="text"
+                  enterKeyHint="next"
                   placeholder={passwordPlaceholder}
                   value={formData.pwd}
                   onChange={handleChange('pwd')}
@@ -275,7 +304,9 @@ const ForgetPassword = () => {
               <div className="flex items-center gap-2">
                 <span className="text-destructive">*</span>
                 <Input
+                  ref={confirmPasswordInput}
                   type="text"
+                  enterKeyHint="done"
                   placeholder={pwdConfirmPlaceholder}
                   value={formData.verifyPwd}
                   onChange={handleChange('verifyPwd')}
@@ -299,6 +330,7 @@ const ForgetPassword = () => {
                   name="account"
                   autoComplete="off"
                   aria-label={accountPlaceholder}
+                  enterKeyHint="send"
                   placeholder={accountPlaceholder}
                   value={formData.account}
                   onChange={handleChange('account')}
@@ -312,7 +344,9 @@ const ForgetPassword = () => {
               <div className="flex flex-wrap items-center gap-3">
                 <span className="w-full sm:w-auto text-sm text-muted-foreground whitespace-nowrap">{codeLabel}</span>
                 <Input
+                  ref={verificationCodeInput}
                   type="text"
+                  enterKeyHint="next"
                   placeholder={codePlaceholder}
                   value={formData.verificationCode}
                   onChange={handleChange('verificationCode')}
