@@ -43,7 +43,7 @@ const ForgetPassword = () => {
   const retrySuffix = useBatchTranslation('後重發');
   const passwordPlaceholder = useBatchTranslation('請輸入密碼');
   const pwdConfirmPlaceholder = useBatchTranslation('請再次輸入密碼');
-  const emailPlaceholder = useBatchTranslation('請輸入您的電子郵箱');
+  const accountPlaceholder = useBatchTranslation('請輸入登入帳號');
   const codePlaceholder = useBatchTranslation('請輸入收到的驗證碼');
   const processingText = useBatchTranslation('處理中...');
   const confirmResetText = useBatchTranslation('確認重置');
@@ -249,6 +249,12 @@ const ForgetPassword = () => {
           <DynamicText text="重置您的密碼" />
         </h1>
 
+        {/* Keep the email instructions separate from the account input to avoid triggering Safari AutoFill. */}
+        {step === 0 && (
+          <p className="mb-4 text-sm text-muted-foreground">
+            <DynamicText text="請輸入註冊時使用的電子郵箱以接收驗證碼。" />
+          </p>
+        )}
         <form onSubmit={step === 1 ? handleSubmit : handlePrevSubmit} className="space-y-4">
           {step === 1 ? (
             <>
@@ -290,7 +296,10 @@ const ForgetPassword = () => {
                 <span className="text-destructive">*</span>
                 <Input
                   type="text"
-                  placeholder={emailPlaceholder}
+                  name="account"
+                  autoComplete="off"
+                  aria-label={accountPlaceholder}
+                  placeholder={accountPlaceholder}
                   value={formData.account}
                   onChange={handleChange('account')}
                   classNames={{
