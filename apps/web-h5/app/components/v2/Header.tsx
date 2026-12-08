@@ -77,8 +77,8 @@ const Header = () => {
   };
 
   return (
-    <div className="site-header h-16 md:h-25 backdrop-blur-xl bg-site-header/80 text-white/70 overflow-hidden select-none sticky top-0 z-50">
-      <div className="md:block bg-site-header/80 backdrop-blur-sm md:py-2">
+    <div className="site-header site-header-surface h-16 md:h-25 backdrop-blur-xl text-white/70 overflow-hidden select-none sticky top-0 z-50">
+      <div className="site-header-surface md:block backdrop-blur-sm md:py-2">
         <div className="hidden md:flex container mx-auto px-4 md:pr-[120px] items-center justify-center md:justify-end gap-x-4 gap-y-1 md:gap-6 text-[11px] md:text-sm">
           <div className="flex items-center gap-1.5 text-white/90">
             <Phone className="w-4 h-4" />

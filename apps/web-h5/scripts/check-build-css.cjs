@@ -21,6 +21,10 @@ function checkBuildCss(directory = path.resolve(__dirname, '../.next/static')) {
     ['floating controls', /\.view-mode-controls\s*\{/],
     ['display mode switcher', /\.view-mode-switcher\s*\{/],
     ['responsive frame variants', /@container\s+view\s*\(/],
+    [
+      'site header background',
+      /\.site-header-surface(?=[\s,{])[^{}]*\{[^{}]*\bbackground-color\s*:\s*(?:#[\da-f]+\b|rgba?\(|hsla?\()/i
+    ],
     ['WhatsApp brand color', /--whatsapp\s*:\s*142\s+70%\s+45%/]
   ];
   const missing = required.filter(([, pattern]) => !pattern.test(css)).map(([name]) => name);
