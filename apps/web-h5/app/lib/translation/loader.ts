@@ -1,13 +1,13 @@
 // lib/translation/loader.ts
 
-import { randomUUID } from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { clearCache } from './cache';
+import { getTranslationsDirectory, isMissingFile, writeFileAtomically } from './storage';
 import type { PendingItem, TranslationDB } from './types';
 import { enqueueWrite } from './write-queue';
 
-const translationsDirectory = process.env.H5_TRANSLATIONS_DIR || path.join(process.cwd(), 'translations');
+const translationsDirectory = getTranslationsDirectory();
 const DB_PATH = path.join(translationsDirectory, 'dynamic.json');
 const PENDING_PATH = path.join(translationsDirectory, 'pending.json');
 
@@ -16,22 +16,6 @@ const cache = {
   mtime: 0,
   data: {} as TranslationDB
 };
-
-function isFileSystemError(error: unknown): error is NodeJS.ErrnoException {
-  return error instanceof Error && 'code' in error;
-}
-
-async function writeFileAtomically(filePath: string, content: string): Promise<void> {
-  await fs.mkdir(path.dirname(filePath), { recursive: true });
-  const tempPath = `${filePath}.${process.pid}.${randomUUID()}.tmp`;
-
-  try {
-    await fs.writeFile(tempPath, content, 'utf-8');
-    await fs.rename(tempPath, filePath);
-  } finally {
-    await fs.rm(tempPath, { force: true }).catch(() => undefined);
-  }
-}
 
 /** 读取 dynamic.json（带 mtime 缓存，仅用于查询） */
 export async function loadDB(): Promise<TranslationDB> {
@@ -50,7 +34,7 @@ export async function loadDB(): Promise<TranslationDB> {
     cache.data = data;
     return data;
   } catch (error: unknown) {
-    if (isFileSystemError(error) && error.code === 'ENOENT') {
+    if (isMissingFile(error)) {
       return {};
     }
     console.error('Failed to load translation DB:', error);
@@ -66,7 +50,7 @@ export function updateDB(updater: (data: TranslationDB) => TranslationDB): Promi
     try {
       content = await fs.readFile(DB_PATH, 'utf-8');
     } catch (error: unknown) {
-      if (isFileSystemError(error) && error.code === 'ENOENT') {
+      if (isMissingFile(error)) {
         content = '{}';
       } else {
         throw error;
@@ -95,7 +79,7 @@ export function addPending(source: string): Promise<void> {
       const content = await fs.readFile(PENDING_PATH, 'utf-8');
       list = JSON.parse(content);
     } catch (error: unknown) {
-      if (!isFileSystemError(error) || error.code !== 'ENOENT') {
+      if (!isMissingFile(error)) {
         throw error;
       }
     }
@@ -121,7 +105,7 @@ export function addPendingBatch(sources: string[]): Promise<void> {
       const content = await fs.readFile(PENDING_PATH, 'utf-8');
       list = JSON.parse(content);
     } catch (error: unknown) {
-      if (!isFileSystemError(error) || error.code !== 'ENOENT') throw error;
+      if (!isMissingFile(error)) throw error;
     }
 
     // 使用 Map 去重并累加 count

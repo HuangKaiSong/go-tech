@@ -47,5 +47,6 @@ next-env.d.ts
 # generated translations
 /translations/dynamic.json
 /translations/pending.json
+/translations/locales/
 
 certificates
