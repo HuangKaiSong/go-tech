@@ -1,6 +1,6 @@
 'use client';
 import { createNavigation } from 'next-intl/navigation';
-import { createElement, type ComponentProps } from 'react';
+import { type ComponentProps, createElement } from 'react';
 import { useRuntimeConfig } from '@/lib/runtime-config/provider';
 import { routing } from './routing';
 function useNavigation() {
