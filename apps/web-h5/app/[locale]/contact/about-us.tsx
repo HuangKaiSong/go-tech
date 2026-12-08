@@ -27,7 +27,7 @@ const services = [
 const contacts = [
   { icon: Phone, label: '電話', value: '+852 5971 1918', href: 'tel:+85259711918' },
   { icon: Mail, label: '電郵', value: 'info@cog-techs.com', href: 'mailto:info@cog-techs.com' },
-  { icon: Globe, label: '網站', value: 'www.cog-techs.com', href: 'https://www.cog-techs.com' }
+  { icon: Globe, label: '網站', value: 'cog-techs.com', href: 'https://cog-techs.com' }
 ];
 
 const AboutUs = () => (

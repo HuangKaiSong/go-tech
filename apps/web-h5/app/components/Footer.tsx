@@ -1,5 +1,6 @@
-import { Mail, MapPin, Phone, Settings } from 'lucide-react';
+import { Mail, MapPin, Phone } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import Image from 'next/image';
 import { DynamicText } from './DynamicI18nText';
 import Link from './Link';
 
@@ -39,8 +40,8 @@ const Footer = () => {
         <div className="grid md:grid-cols-4 gap-8 mb-8">
           <div className="text-center md:text-left">
             <div className="flex items-center justify-center md:justify-start gap-2 mb-3">
-              <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
-                <Settings className="w-6 h-6 text-primary-foreground" aria-hidden="true" />
+              <div className="relative w-10 h-10 rounded-full flex items-center justify-center">
+                <Image src="/images/cog-tech-logo.png" alt="logo" fill />
               </div>
               <span className="text-lg font-bold">COG-TECHS</span>
             </div>
