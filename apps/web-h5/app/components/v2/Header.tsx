@@ -86,7 +86,7 @@ const Header = () => {
           </div>
           <div className="flex items-center gap-1.5 text-white/90">
             <Mail className="w-4 h-4" />
-            <span>info@go-techs.com</span>
+            <span>info@cog-techs.com</span>
           </div>
           <div className="flex items-center gap-1.5 text-white/90">
             <MapPin className="w-4 h-4" />

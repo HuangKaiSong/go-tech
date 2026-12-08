@@ -20,7 +20,7 @@ const mapFeature = (row: any) => ({
     .filter((c: any) => !c.parentId || (row.comments || []).some((parent: any) => parent.id === c.parentId))
     .map((c: any) => ({
       id: String(c.id),
-      author: c.isOfficial ? 'GO-TECH Manager' : c.author?.custName || 'Anonymous',
+      author: c.isOfficial ? 'COG-TECH Manager' : c.author?.custName || 'Anonymous',
       content: c.content,
       createdAt: new Date(c.createdAt),
       isOfficial: c.isOfficial,

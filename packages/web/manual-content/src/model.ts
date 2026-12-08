@@ -313,7 +313,7 @@ export interface ManualPublicData {
 }
 /** 仅供首次初始化或后台新表单构造使用，不作为数据库异常时的前台兜底。 */
 export const defaultManualSettings: ManualSettings = {
-  title: 'Go Techs 操作手冊',
+  title: 'Cog Techs 操作手冊',
   subtitle: '一步一步教您使用租務系統及 GO-HRM',
   searchPlaceholder: '搜尋操作指南，例如：自動收租',
   supportTitle: '找不到答案？',

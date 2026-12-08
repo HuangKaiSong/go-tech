@@ -202,7 +202,7 @@ const Header = ({ heroBg, initialBlocks }: { heroBg?: string | StaticImageData; 
   const defaultLogoSrc = '/images/Gotech_Logo.webp';
   const block = initialBlocks?.find(bloc => bloc.type === 'common');
   const {
-    emailValue = 'info@go-techs.com',
+    emailValue = 'info@cog-techs.com',
     logo = defaultLogoSrc,
     phoneValue = '+852 5971 1918'
   } = block?.values || {};

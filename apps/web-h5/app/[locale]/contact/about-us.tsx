@@ -10,7 +10,7 @@ const services = [
   {
     icon: HeartHandshake,
     title: '租戶關係管理',
-    desc: 'Go-Techs 的系統協助物業管理者更有效掌握租戶需求、服務紀錄及互動情況，從而提供更及時、個人化及高質素的服務，建立長遠而穩固的租戶關係。'
+    desc: 'Cog-Techs 的系統協助物業管理者更有效掌握租戶需求、服務紀錄及互動情況，從而提供更及時、個人化及高質素的服務，建立長遠而穩固的租戶關係。'
   },
   {
     icon: BarChart3,
@@ -26,18 +26,18 @@ const services = [
 
 const contacts = [
   { icon: Phone, label: '電話', value: '+852 5971 1918', href: 'tel:+85259711918' },
-  { icon: Mail, label: '電郵', value: 'info@go-techs.com', href: 'mailto:info@go-techs.com' },
-  { icon: Globe, label: '網站', value: 'www.go-techs.com', href: 'https://www.go-techs.com' }
+  { icon: Mail, label: '電郵', value: 'info@cog-techs.com', href: 'mailto:info@cog-techs.com' },
+  { icon: Globe, label: '網站', value: 'www.cog-techs.com', href: 'https://www.cog-techs.com' }
 ];
 
 const AboutUs = () => (
   <div className="max-w-5xl mx-auto space-y-12">
     <section className="bg-card rounded-xl shadow-lg border-l-4 border-primary p-6 md:p-10">
       <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
-        <DynamicText text="Go-Techs 公司簡介" />
+        <DynamicText text="Cog-Techs 公司簡介" />
       </h2>
       <p className="text-base md:text-lg text-foreground/80 leading-relaxed">
-        <span className="font-semibold text-primary">Go-Techs</span>{' '}
+        <span className="font-semibold text-primary">Cog-Techs</span>{' '}
         <DynamicText text=" 成立於 2026 年，專注為商業及住宅物業提供全面而智能化的物業管理解決方案。透過先進科技、數據分析及以客戶為本的服務模式，我們協助物業管理公司、業主及營運團隊簡化日常流程、提升管理效率，並持續優化租戶體驗與物業營運表現。" />
       </p>
     </section>
@@ -74,7 +74,7 @@ const AboutUs = () => (
         <Eye className="w-7 h-7 text-primary" /> <DynamicText text="我們的願景" />
       </h2>
       <p className="text-base md:text-lg text-foreground/80 leading-relaxed">
-        <DynamicText text="Go-Techs 致力成為物業管理科技領域的領導者。透過持續創新、可靠的技術方案及卓越的客戶服務，我們期望協助客戶實現更高效、更透明及更具競爭力的物業營運，推動行業邁向智能化發展。" />
+        <DynamicText text="Cog-Techs 致力成為物業管理科技領域的領導者。透過持續創新、可靠的技術方案及卓越的客戶服務，我們期望協助客戶實現更高效、更透明及更具競爭力的物業營運，推動行業邁向智能化發展。" />
       </p>
     </section>
 

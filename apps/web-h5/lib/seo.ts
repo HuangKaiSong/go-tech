@@ -41,7 +41,7 @@ export async function getLocalizedAlternates(
 ): Promise<NonNullable<Metadata['alternates']>> {
   const { values } = await getRuntimeConfig();
   const defaultLocale = values.GO_TECH_LANGUAGE ?? 'zh-hk';
-  const siteUrl = new URL(values.NEXT_PUBLIC_SITE_URL ?? 'https://go-techs.com');
+  const siteUrl = new URL(values.NEXT_PUBLIC_SITE_URL ?? 'https://cog-techs.com');
   const pathname = normalizePathname(requestPathname);
   const languages = Object.fromEntries(
     routing.locales.map(candidate => [

@@ -3,9 +3,9 @@ import { type AudienceProduct, type PageBlock } from '@/app/components/PageBlock
 // import audienceInvestor from "@/assets/audience-investor.jpg";
 // import audienceOverseas from "@/assets/audience-overseas.jpg";
 // import audienceBanner from "@/assets/audience-banner.jpg";
-// import heroBackground from "https://go-techs.com/go-tech/2026/02/11/background.webp";
-// import coreHero from "https://go-techs.com/go-tech/2026/02/11/core-hero.jpg";
-// import SystemFeaturesHero from "https://go-techs.com/go-tech/2026/02/11/system-features.webp";
+// import heroBackground from "https://cog-techs.com/go-tech/2026/02/11/background.webp";
+// import coreHero from "https://cog-techs.com/go-tech/2026/02/11/core-hero.jpg";
+// import SystemFeaturesHero from "https://cog-techs.com/go-tech/2026/02/11/system-features.webp";
 
 export const defaultHomeBlocks: PageBlock[] = [
   {
@@ -21,7 +21,7 @@ export const defaultHomeBlocks: PageBlock[] = [
         backgroundImage: '/images/hero-house.jpg',
         backgroundImageAlt: '夕陽下的物業',
         title: '租務數碼，一 Go 到位',
-        titleSecondary: 'GO-TECHS租務系統',
+        titleSecondary: 'COG-TECHS租務系統',
         subtitle: '繳費·分配差餉·查帳·維修確認·租期通知',
         detailButtonText: '了解 PMS 系統',
         detailButtonLink: '/system-features?product=pms',
@@ -34,7 +34,7 @@ export const defaultHomeBlocks: PageBlock[] = [
         backgroundImage: '/images/hero-hr.jpg',
         backgroundImageAlt: '現代化辦公室團隊協作',
         title: '越多員工，\n越要高效管理！',
-        titleSecondary: 'GO-TECHS HR 人力資源管理系統',
+        titleSecondary: 'COG-TECHS HR 人力資源管理系統',
         subtitle: '一站式處理員工資料、入職離職、考勤假期、薪資績效及培訓管理，讓 HR 工作更簡單、更準確、更高效。',
         detailButtonText: '了解 HR 系統',
         detailButtonLink: '/system-features?product=hr',
@@ -43,7 +43,7 @@ export const defaultHomeBlocks: PageBlock[] = [
       }
     ],
     title: '越多物業，\n越易管理！',
-    titleSecondary: 'GO-TECHS租務系統',
+    titleSecondary: 'COG-TECHS租務系統',
     subtitle: '專注 分間單位、套房、簡樸房 租務系統。',
     titleStyle: {
       fontSize: '3rem',
@@ -68,7 +68,7 @@ export const defaultHomeBlocks: PageBlock[] = [
     contentStyle: {
       width: '100%'
     },
-    backgroundImage: 'https://go-techs.com/go-tech/2026/02/11/background.webp'
+    backgroundImage: 'https://cog-techs.com/go-tech/2026/02/11/background.webp'
   },
   {
     id: 'home-section',
@@ -96,7 +96,7 @@ export const defaultHomeBlocks: PageBlock[] = [
         key: 'pms',
         title: '更標準，更高效的管理方式',
         description: '業務流程更規範、更專業，讓租務管理有章可循、執行一致。',
-        image: 'https://go-techs.com/_next/static/media/home-office.2-1ffaor7knpq.jpg',
+        image: 'https://cog-techs.com/_next/static/media/home-office.2-1ffaor7knpq.jpg',
         items: [
           '資訊集中與同步：所有物業、租約、收租、維修與文件資料統一管理，減少四處翻查與重複輸入。',
           '多終端使用：支援電腦與手機等多裝置操作，隨時查看與跟進。',
@@ -107,7 +107,7 @@ export const defaultHomeBlocks: PageBlock[] = [
         key: 'hr',
         title: '更標準，更高效的管理方式',
         description: '業務流程更規範、更專業，讓租務管理有章可循、執行一致。',
-        image: 'https://go-techs.com/_next/static/media/home-office.2-1ffaor7knpq.jpg',
+        image: 'https://cog-techs.com/_next/static/media/home-office.2-1ffaor7knpq.jpg',
         items: [
           '資訊集中與同步：所有物業、租約、收租、維修與文件資料統一管理，減少四處翻查與重複輸入。',
           '多終端使用：支援電腦與手機等多裝置操作，隨時查看與跟進。',
@@ -129,7 +129,7 @@ export const defaultSystemFeaturesBlocks: PageBlock[] = [
       {
         key: 'pms',
         label: 'PMS 租務系統',
-        backgroundImage: 'https://go-techs.com/go-tech/2026/02/11/system-features.webp',
+        backgroundImage: 'https://cog-techs.com/go-tech/2026/02/11/system-features.webp',
         backgroundImageAlt: 'GO-PMS 系統功能',
         title: 'GO-PMS功能',
         titleSecondary: '',
@@ -163,7 +163,7 @@ export const defaultSystemFeaturesBlocks: PageBlock[] = [
     },
     buttonText: '立即開始14天免費試用',
     buttonLink: '/account/register',
-    backgroundImage: 'https://go-techs.com/go-tech/2026/02/11/system-features.webp',
+    backgroundImage: 'https://cog-techs.com/go-tech/2026/02/11/system-features.webp',
     sectionStyle: {
       display: 'flex',
       alignItems: 'center',
@@ -204,7 +204,7 @@ export const defaultCoreAdvantages: PageBlock[] = [
       {
         key: 'pms',
         label: 'PMS 租務系統',
-        backgroundImage: 'https://go-techs.com/go-tech/2026/02/11/core-hero.jpg',
+        backgroundImage: 'https://cog-techs.com/go-tech/2026/02/11/core-hero.jpg',
         backgroundImageAlt: 'GO-PMS 核心優勢',
         title: 'GO - PMS',
         titleSecondary: '',
@@ -246,7 +246,7 @@ export const defaultCoreAdvantages: PageBlock[] = [
       alignItems: 'center',
       minHeight: '37.5rem'
     },
-    backgroundImage: 'https://go-techs.com/go-tech/2026/02/11/core-hero.jpg'
+    backgroundImage: 'https://cog-techs.com/go-tech/2026/02/11/core-hero.jpg'
   }
 ];
 
@@ -262,7 +262,7 @@ export const defaultTargetAudience: PageBlock[] = [
       {
         key: 'pms',
         label: 'GO-PMS 物業系統',
-        backgroundImage: 'https://go-techs.com/go-tech/2026/02/11/audience-banner.jpg',
+        backgroundImage: 'https://cog-techs.com/go-tech/2026/02/11/audience-banner.jpg',
         backgroundImageAlt: 'GO-PMS 適合人群',
         title: '適合人群',
         titleSecondary: '',
@@ -312,7 +312,7 @@ export const defaultTargetAudience: PageBlock[] = [
       alignItems: 'center',
       minHeight: '37.5rem'
     },
-    backgroundImage: 'https://go-techs.com/go-tech/2026/02/11/audience-banner.jpg'
+    backgroundImage: 'https://cog-techs.com/go-tech/2026/02/11/audience-banner.jpg'
   }
 ];
 

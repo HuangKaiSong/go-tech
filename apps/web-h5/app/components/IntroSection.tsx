@@ -8,7 +8,7 @@ import { type PageBlock, type SectionBlock } from './PageBlocks';
 
 const defaultContent = {
   pms: {
-    title: 'Go Techs 租務系統｜一站式物業租務數碼平台',
+    title: 'COG Techs 租務系統｜一站式物業租務數碼平台',
     intro: '由問盤、租契管理、自動收租、按金紀錄到差餉帳務，一套系統管理全流程。'
   },
   hr: {

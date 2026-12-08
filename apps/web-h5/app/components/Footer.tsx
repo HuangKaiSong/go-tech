@@ -42,7 +42,7 @@ const Footer = () => {
               <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
                 <Settings className="w-6 h-6 text-primary-foreground" aria-hidden="true" />
               </div>
-              <span className="text-lg font-bold">GO-TECHS</span>
+              <span className="text-lg font-bold">COG-TECHS</span>
             </div>
             <p className="text-white/70 text-sm mb-4">
               <DynamicText text="專業租務管理系統" />
@@ -54,7 +54,7 @@ const Footer = () => {
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-primary" />
-                <span>info@go-techs.com</span>
+                <span>info@cog-techs.com</span>
               </li>
               <li className="flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-primary" />
@@ -88,10 +88,10 @@ const Footer = () => {
 
         <div className="border-t border-white/20 pt-5 md:pt-8 flex flex-col-reverse md:flex-row justify-between items-center gap-3 text-xs md:text-sm text-white/50">
           <p>
-            <DynamicText text="© 2024 GO-TECHS 版權所有" />
+            <DynamicText text="© 2024 COG-TECHS 版權所有" />
           </p>
           <p className="font-semibold text-primary text-center">
-            <DynamicText text="Go Techs — 租務數碼，一 Go 到位。" />
+            <DynamicText text="Cog Techs — 租務數碼，一 Cog 到位。" />
           </p>
           <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 md:gap-x-6">
             <Link

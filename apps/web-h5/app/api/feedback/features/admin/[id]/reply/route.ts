@@ -105,7 +105,7 @@ async function handlePUT(req: NextRequest, { params }: { params: Promise<{ id: s
     success: true,
     data: {
       id: String(reply.id),
-      author: 'GO-TECH Manager',
+      author: 'COG-TECH Manager',
       content,
       isOfficial: true,
       createdAt: toIso(reply.createdAt),

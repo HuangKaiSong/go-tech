@@ -84,14 +84,14 @@ const TargetAudienceSection = ({ initialBlocks }: { initialBlocks?: PageBlock[] 
             <div className="space-y-4 text-base md:text-lg text-foreground/80 leading-relaxed">
               <p>
                 面對繁瑣紙本租簿、到期租契容易遺忘、按金與差餉帳目混亂、維修跟進耗時等香港租務常見痛點，
-                <span className="font-semibold text-primary">Go Techs 租務系統</span>
+                <span className="font-semibold text-primary">Cog Techs 租務系統</span>
                 專為香港業主、物業管理公司、地產代理及資產管理團隊打造。
               </p>
               <p>
-                無論是住宅單位、屋苑、商舖、工廈或服務式公寓，都可以透過雲端平台集中管理全部物業。電子租約存檔、自動租金提醒、單據管理、維修工單、租戶檔案、收益報表一應俱全。
+                <DynamicText text="無論是住宅單位、屋苑、商舖、工廈或服務式公寓，都可以透過雲端平台集中管理全部物業。電子租約存檔、自動租金提醒、單據管理、維修工單、租戶檔案、收益報表一應俱全。" />
               </p>
               <p>
-                擺脫手動抄帳、多個檔案夾分散資料，隨時在手機或電腦查閱物業租務狀況。以科技簡化租務流程，減少業主與租客之間的爭議，讓您專注物業資產增值。
+                <DynamicText text="擺脫手動抄帳、多個檔案夾分散資料，隨時在手機或電腦查閱物業租務狀況。以科技簡化租務流程，減少業主與租客之間的爭議，讓您專注物業資產增值。" />
               </p>
             </div>
           </div>

@@ -32,7 +32,7 @@ const features: FeatureSeed[] = [
     comments: [
       { author: 'cheung123', content: '非常需要,現在一個個下載太費時了。', createdAt: '2026-06-14' },
       {
-        author: 'GO-TECH Manager',
+        author: 'COG-TECH Manager',
         content: '已收到你的建議,目前排入 Q3 開發,敬請期待。',
         isOfficial: true,
         createdAt: '2026-06-15'
@@ -50,7 +50,7 @@ const features: FeatureSeed[] = [
     status: 'pending',
     comments: [
       {
-        author: 'GO-TECH Manager',
+        author: 'COG-TECH Manager',
         content: '感謝提議,我們正在評估拍照壓縮與離線暫存方案。',
         isOfficial: true,
         createdAt: '2026-06-22'
@@ -79,7 +79,7 @@ const features: FeatureSeed[] = [
     status: 'pending',
     comments: [
       {
-        author: 'GO-TECH Manager',
+        author: 'COG-TECH Manager',
         content: '已納入發票模組的改版範圍,會再與你確認格式需求。',
         isOfficial: true,
         createdAt: '2026-07-09'
@@ -131,7 +131,7 @@ const features: FeatureSeed[] = [
     comments: [
       { author: 'Steve_Jobs', content: '提醒最好可以自訂天數。', createdAt: '2026-07-15' },
       {
-        author: 'GO-TECH Manager',
+        author: 'COG-TECH Manager',
         content: '已規劃可自訂提醒節點,預計下個版本推出。',
         isOfficial: true,
         createdAt: '2026-07-16'
@@ -182,7 +182,7 @@ const features: FeatureSeed[] = [
     status: 'developing',
     comments: [
       {
-        author: 'GO-TECH Manager',
+        author: 'COG-TECH Manager',
         content: '此功能已在開發中,預計 8 月上線。',
         isOfficial: true,
         createdAt: '2026-07-10'
@@ -255,7 +255,7 @@ const features: FeatureSeed[] = [
     status: 'pending',
     comments: [
       {
-        author: 'GO-TECH Manager',
+        author: 'COG-TECH Manager',
         content: '排程日曆已進入設計階段,會支援拖拉改期。',
         isOfficial: true,
         createdAt: '2026-07-14'
@@ -285,7 +285,7 @@ const features: FeatureSeed[] = [
     comments: [
       { author: '黃師傅', content: '這個最重要!', createdAt: '2026-07-16' },
       {
-        author: 'GO-TECH Manager',
+        author: 'COG-TECH Manager',
         content: '離線暫存已列為本季重點,正在開發中。',
         isOfficial: true,
         createdAt: '2026-07-17'
@@ -347,7 +347,7 @@ const features: FeatureSeed[] = [
     status: 'developing',
     comments: [
       { author: 'Tommy', content: '省下好多電話溝通。', createdAt: '2026-07-12' },
-      { author: 'GO-TECH Manager', content: '已與場務模組打通,開發中。', isOfficial: true, createdAt: '2026-07-13' }
+      { author: 'COG-TECH Manager', content: '已與場務模組打通,開發中。', isOfficial: true, createdAt: '2026-07-13' }
     ]
   },
   {
@@ -384,7 +384,7 @@ const features: FeatureSeed[] = [
     comments: [
       { author: 'Amy', content: '香港租客基本只看 WhatsApp。', createdAt: '2026-07-17' },
       {
-        author: 'GO-TECH Manager',
+        author: 'COG-TECH Manager',
         content: '正在評估官方 API 成本,感謝大家投票。',
         isOfficial: true,
         createdAt: '2026-07-18'
@@ -446,7 +446,7 @@ const features: FeatureSeed[] = [
     status: 'developing',
     comments: [
       {
-        author: 'GO-TECH Manager',
+        author: 'COG-TECH Manager',
         content: '匯入範本已完成,正在做錯誤檢查介面。',
         isOfficial: true,
         createdAt: '2026-07-02'
@@ -475,7 +475,7 @@ const features: FeatureSeed[] = [
     status: 'developing',
     comments: [
       {
-        author: 'GO-TECH Manager',
+        author: 'COG-TECH Manager',
         content: '已完成後端索引優化,前端虛擬滾動開發中。',
         isOfficial: true,
         createdAt: '2026-06-30'
@@ -527,7 +527,7 @@ const features: FeatureSeed[] = [
     status: 'developing',
     comments: [
       {
-        author: 'GO-TECH Manager',
+        author: 'COG-TECH Manager',
         content: '自訂欄位已納入人事模組改版,會支援必填與權限控制。',
         createdAt: '2026-07-13',
         isOfficial: true
@@ -545,7 +545,7 @@ const features: FeatureSeed[] = [
     status: 'developing',
     comments: [
       {
-        author: 'GO-TECH Manager',
+        author: 'COG-TECH Manager',
         content: '分店層級權限開發中,預計下版本推出。',
         createdAt: '2026-07-05',
         isOfficial: true
@@ -575,7 +575,7 @@ const features: FeatureSeed[] = [
     comments: [
       { author: 'Christopher_Peterson', content: '最好可設定多個允許地點。', createdAt: '2026-07-17' },
       {
-        author: 'GO-TECH Manager',
+        author: 'COG-TECH Manager',
         content: '圍欄打卡已在開發中,支援多地點設定。',
         createdAt: '2026-07-18',
         isOfficial: true
@@ -626,7 +626,7 @@ const features: FeatureSeed[] = [
     status: 'developing',
     comments: [
       {
-        author: 'GO-TECH Manager',
+        author: 'COG-TECH Manager',
         content: 'MPF 自動計算與匯出格式正在開發,感謝支持。',
         createdAt: '2026-07-15',
         isOfficial: true
@@ -710,7 +710,7 @@ const features: FeatureSeed[] = [
     status: 'pending',
     comments: [
       {
-        author: 'GO-TECH Manager',
+        author: 'COG-TECH Manager',
         content: '報表分析模組已進入設計階段,會提供匯出功能。',
         createdAt: '2026-07-18',
         isOfficial: true

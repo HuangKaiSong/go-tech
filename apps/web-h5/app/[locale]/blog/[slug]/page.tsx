@@ -14,9 +14,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   try {
     const { article } = await readBlogDetail(slug);
-    return { title: `${article.title} | GO-TECHS 博客`, description: article.excerpt };
+    return { title: `${article.title} | COG-TECHS 博客`, description: article.excerpt };
   } catch (error) {
-    if (error instanceof BlogError && error.status === 404) return { title: '找不到此文章 | GO-TECHS 博客' };
+    if (error instanceof BlogError && error.status === 404) return { title: '找不到此文章 | COG-TECHS 博客' };
     throw error;
   }
 }

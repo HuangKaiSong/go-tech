@@ -64,7 +64,7 @@ export default async function Page({ params }: { params: { id: string } }) {
           </div>
           <Image
             src="/images/Gotech_Logo.webp"
-            alt="Go Techs Limited logo"
+            alt="Cog Techs Limited logo"
             width={96}
             height={96}
             className="w-24 h-24 object-contain"
@@ -97,7 +97,7 @@ export default async function Page({ params }: { params: { id: string } }) {
           <div>
             <div className="flex gap-3">
               <span className="font-bold">FROM</span>
-              <span>GO TECHS LIMITED</span>
+              <span>COG TECHS LIMITED</span>
             </div>
           </div>
         </section>

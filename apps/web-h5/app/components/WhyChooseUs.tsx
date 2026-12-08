@@ -48,7 +48,7 @@ const WhyChooseUs = () => (
         <DynamicText text="為何選擇我們" />
       </h2>
       <p className="text-center text-muted-foreground max-w-2xl mx-auto mb-12">
-        <DynamicText text="Go Techs 以科技簡化租務與人事管理，讓您把時間留給真正重要的業務增長。" />
+        <DynamicText text="Cog Techs 以科技簡化租務與人事管理，讓您把時間留給真正重要的業務增長。" />
       </p>
 
       {/* 數據 */}
@@ -96,7 +96,7 @@ const WhyChooseUs = () => (
             </span>
             <span className="flex items-center gap-1.5">
               <span className="w-3 h-3 rounded-sm bg-primary" />
-              <DynamicText text="使用 Go Techs" />
+              <DynamicText text="使用 Cog Techs" />
             </span>
           </div>
         </div>

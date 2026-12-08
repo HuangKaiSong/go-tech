@@ -127,8 +127,8 @@ export const detailSchema = z.object({
 export type BlogDetail = z.infer<typeof detailSchema>;
 export const defaultBlogSettings: BlogSettings = {
   title: '博客 Blog',
-  description: '最新香港租務及人事條例、實務指南與 Go Techs 產品動態，助您管理更合規、更輕鬆。',
+  description: '最新香港租務及人事條例、實務指南與 Cog Techs 產品動態，助您管理更合規、更輕鬆。',
   searchPlaceholder: '搜尋文章，例如：外勞宿舍',
-  promotionTitle: '用 Go Techs 讓合規管理更輕鬆',
+  promotionTitle: '用 Cog Techs 讓合規管理更輕鬆',
   promotionDescription: '租約、單據、到期提醒一站管理'
 };

@@ -38,7 +38,7 @@ export const definitions = {
   }),
   GO_TECH_LANGUAGE: business('站点', 'locale', { required: true, public: true, default: 'zh-hk' }),
   GO_TECH_TIMEZONE: business('站点', 'timezone', { required: true, public: true, default: 'Asia/Hong_Kong' }),
-  NEXT_PUBLIC_SITE_URL: business('站点', 'url', { required: true, public: true, default: 'https://go-techs.com' }),
+  NEXT_PUBLIC_SITE_URL: business('站点', 'url', { required: true, public: true, default: 'https://cog-techs.com' }),
   TRANSLATION_PROVIDER: business('翻译', 'provider', { required: true, default: 'deepl' }),
   DEEPL_API_KEY: business('翻译', 'string', { secret: true }),
   GOOGLE_TRANSLATE_API_KEY: business('翻译', 'string', { secret: true }),

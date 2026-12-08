@@ -6,7 +6,7 @@ import type { ConfigValues } from './definitions';
 export function createH5Proxy(readConfig: () => Promise<{ values: ConfigValues }>) {
   return async function proxy(request: NextRequest) {
     const { values } = await readConfig();
-    if (/^\/(go-tech|pms-resource|pms-admin)(\/|$)/.test(request.nextUrl.pathname)) {
+    if (/^\/(go-tech|cog-tech|pms-resource|pms-admin)(\/|$)/.test(request.nextUrl.pathname)) {
       const base = values.NEXT_PUBLIC_API_URL;
       if (!base) return NextResponse.json({ code: 503, message: '业务接口未配置' }, { status: 503 });
       return NextResponse.rewrite(
@@ -20,7 +20,7 @@ export function createH5Proxy(readConfig: () => Promise<{ values: ConfigValues }
       return NextResponse.redirect(buildLoginRedirectUrl(request.nextUrl));
     }
 
-    request.headers.set('x-go-tech-pathname', request.nextUrl.pathname);
+    request.headers.set('x-cog-tech-pathname', request.nextUrl.pathname);
 
     return handleI18nRouting(request);
   };

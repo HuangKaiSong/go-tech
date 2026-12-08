@@ -53,7 +53,7 @@ const features: FeatureSeed[] = [
     status: 'developing',
     comments: [
       {
-        author: 'GO-TECH Manager',
+        author: 'COG-TECH Manager',
         content: '自訂欄位已納入人事模組改版,會支援必填與權限控制。',
         createdAt: '2026-07-13',
         isOfficial: true
@@ -71,7 +71,7 @@ const features: FeatureSeed[] = [
     status: 'developing',
     comments: [
       {
-        author: 'GO-TECH Manager',
+        author: 'COG-TECH Manager',
         content: '分店層級權限開發中,預計下版本推出。',
         createdAt: '2026-07-05',
         isOfficial: true
@@ -101,7 +101,7 @@ const features: FeatureSeed[] = [
     comments: [
       { author: 'Christopher_Peterson', content: '最好可設定多個允許地點。', createdAt: '2026-07-17' },
       {
-        author: 'GO-TECH Manager',
+        author: 'COG-TECH Manager',
         content: '圍欄打卡已在開發中,支援多地點設定。',
         createdAt: '2026-07-18',
         isOfficial: true
@@ -152,7 +152,7 @@ const features: FeatureSeed[] = [
     status: 'developing',
     comments: [
       {
-        author: 'GO-TECH Manager',
+        author: 'COG-TECH Manager',
         content: 'MPF 自動計算與匯出格式正在開發,感謝支持。',
         createdAt: '2026-07-15',
         isOfficial: true
@@ -236,7 +236,7 @@ const features: FeatureSeed[] = [
     status: 'pending',
     comments: [
       {
-        author: 'GO-TECH Manager',
+        author: 'COG-TECH Manager',
         content: '報表分析模組已進入設計階段,會提供匯出功能。',
         createdAt: '2026-07-18',
         isOfficial: true

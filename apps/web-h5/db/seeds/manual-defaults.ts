@@ -23,7 +23,7 @@ export const manualArticles: ManualArticle[] = [
     slug: 'getting-started',
     category: 'start',
     title: '首次登入及設定公司資料',
-    summary: '完成註冊後，按以下步驟設定公司資料，即可開始使用 Go Techs。',
+    summary: '完成註冊後，按以下步驟設定公司資料，即可開始使用 Cog Techs。',
     steps: [
       { title: '登入帳戶', body: '前往登入頁，輸入註冊電郵及密碼。如擁有多個公司帳戶，系統會顯示「選擇帳戶」頁面。' },
       { title: '選擇公司及系統', body: '在公司卡片上點擊進入，卡片會標明 PMS（租務）或 HRM（人事）系統。' },

@@ -250,7 +250,7 @@ const Index = ({
             }
           }
         `}</style>
-        <h1 className="sr-only">發票預覽 - Go Techs Limited</h1>
+        <h1 className="sr-only">發票預覽 - Cog Techs Limited</h1>
 
         <article id="invoice" className="mx-auto min-w-191.5 max-w-3xl bg-background shadow-sm border border-border">
           {/* PAID banner */}
@@ -272,7 +272,7 @@ const Index = ({
             </div>
             <Image
               src="/images/Gotech_Logo.webp"
-              alt="Go Techs Limited logo"
+              alt="Cog Techs Limited logo"
               width={96}
               height={96}
               className="w-24 h-24 object-contain"
@@ -305,7 +305,7 @@ const Index = ({
             <div>
               <div className="flex gap-3">
                 <span className="font-bold">FROM</span>
-                <span>GO TECHS LIMITED</span>
+                <span>COG TECHS LIMITED</span>
               </div>
             </div>
           </section>

@@ -25,7 +25,7 @@ async function handleGET(req: NextRequest) {
   if (statusValue && isFeatureStatus(statusValue)) conditions.push(eq(fbFeature.status, statusValue));
   if (q) {
     const search = `%${q}%`;
-    const matchesOfficialName = 'go-tech manager'.includes(q.toLocaleLowerCase());
+    const matchesOfficialName = 'cog-tech manager'.includes(q.toLocaleLowerCase());
     conditions.push(
       or(
         like(fbFeature.title, search),
@@ -75,7 +75,7 @@ async function handleGET(req: NextRequest) {
         featureId: String(row.featureId),
         featureTitle: row.featureTitle,
         parentId: row.parentId ? String(row.parentId) : null,
-        author: row.isOfficial ? 'GO-TECH Manager' : row.customerName || 'Anonymous',
+        author: row.isOfficial ? 'COG-TECH Manager' : row.customerName || 'Anonymous',
         content: row.content,
         isOfficial: row.isOfficial,
         createdAt: toIso(row.createdAt),

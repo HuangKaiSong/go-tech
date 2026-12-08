@@ -91,7 +91,7 @@ const Page = () => {
       <section
         className={`${styles.content} relative -mt-16 md:-mt-25 pt-24 md:pt-28 min-h-90 md:min-h-110 flex items-center`}
       >
-        <Image src={partnerBanner} alt="Go Techs 合作夥伴" fill priority sizes="100vw" className="object-cover" />
+        <Image src={partnerBanner} alt="Cog Techs 合作夥伴" fill priority sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-linear-to-r from-foreground/85 via-foreground/60 to-foreground/20" />
         <div className="w-full max-w-350 mx-auto px-4 relative z-10 py-12">
           <span className="inline-flex items-center gap-2 rounded-full bg-primary/20 text-primary border border-primary/40 px-3 py-1 text-xs font-semibold mb-4">
@@ -232,7 +232,7 @@ const Page = () => {
                 </form>
               </div>
               <p className="mt-10 text-center text-lg md:text-xl font-bold text-foreground">
-                <DynamicText text="成為" /> <span className="text-primary">Go Techs</span>{' '}
+                <DynamicText text="成為" /> <span className="text-primary">Cog Techs</span>{' '}
                 <DynamicText text="的加盟實施夥伴" />
               </p>
             </>

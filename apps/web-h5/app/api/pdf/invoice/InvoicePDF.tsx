@@ -269,7 +269,7 @@ export function InvoicePDF({
   amountDue,
   businessRegNo,
   currency = 'HKD',
-  from = 'GO TECHS LIMITED',
+  from = 'COG TECHS LIMITED',
   invoiceNumber,
   issueDate,
   items,
@@ -288,7 +288,7 @@ export function InvoicePDF({
   const fontFamily = useCjkFont ? 'NotoSansTC' : 'Helvetica';
 
   return (
-    <Document creator="GO TECHS" author="GO TECHS" language="zh-Hant-HK" subject={`Invoice-${invoiceNumber}`}>
+    <Document creator="COG TECHS" author="COG TECHS" language="zh-Hant-HK" subject={`Invoice-${invoiceNumber}`}>
       <Page
         size="A4"
         style={{

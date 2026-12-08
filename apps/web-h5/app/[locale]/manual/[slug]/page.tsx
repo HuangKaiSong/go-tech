@@ -9,7 +9,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   await connection();
   const article = (await readManualPublic()).articles.find(item => item.slug === slug);
-  return { title: `${article?.title ?? '找不到此指南'} | GO-TECHS 操作手冊` };
+  return { title: `${article?.title ?? '找不到此指南'} | COG-TECHS 操作手冊` };
 }
 
 /** 从可见发布集合确认指南存在；未发布、已下架或主题隐藏时返回 404。 */

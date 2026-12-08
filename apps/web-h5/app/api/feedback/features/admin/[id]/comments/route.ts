@@ -16,7 +16,7 @@ const mapOfficialReply = (row: DetailComment | undefined) =>
   row
     ? {
         id: String(row.id),
-        author: 'GO-TECH Manager',
+        author: 'COG-TECH Manager',
         content: row.content,
         isOfficial: true,
         createdAt: toIso(row.createdAt),
