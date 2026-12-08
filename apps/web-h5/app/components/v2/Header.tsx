@@ -1,5 +1,6 @@
 'use client';
 
+import { Button, Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@go-tech-frontend/ui';
 // import Logo from "@/assets/Gotech_Logo.webp";
 import {
   Briefcase,
@@ -21,11 +22,10 @@ import {
   User,
   Users
 } from 'lucide-react';
-import Link from '@/app/components/Link';
-
-import { Button, Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@go-tech-frontend/ui';
 import { useTranslations } from 'next-intl';
+import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
+import Link from '@/app/components/Link';
 import { useProgressRouter } from '@/app/hooks/use-progress-router';
 import { filterTenantsByBizCode } from '@/app/lib/go-now';
 import { useAuth } from '@/contexts/AuthContext';
@@ -95,10 +95,11 @@ const Header = () => {
         </div>
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
-            <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
-              <Settings className="w-6 h-6 text-primary-foreground" />
+            <div className="relative w-10 h-10 rounded-full flex items-center justify-center">
+              {/* <Settings className="w-6 h-6 text-primary-foreground" /> */}
+              <Image src="/images/cog-tech-logo.png" alt="logo" fill />
             </div>
-            <span className="text-lg font-bold text-white">GO-TECHS</span>
+            <span className="text-lg font-bold text-white">COG-TECHS</span>
           </Link>
 
           <nav className="hidden md:flex items-center gap-1" aria-label="主導航">

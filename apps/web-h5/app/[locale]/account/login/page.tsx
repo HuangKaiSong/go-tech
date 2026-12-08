@@ -115,7 +115,7 @@ const Login = () => {
 
         {/* Logo */}
         <div className="flex flex-col items-center mb-8">
-          <Image src="/images/Gotech_Logo.webp" width={160} height={160} alt="logo" className="w-40" />
+          <Image src="/images/cog-tech-logo.png" width={160} height={160} alt="logo" className="w-40" />
         </div>
 
         <h1 className="text-2xl font-bold text-center text-foreground mb-8">{t('loginTitle')}</h1>
