@@ -106,7 +106,7 @@ const Profile = () => {
         </div>
 
         <a
-          href="https://hrm.go-techs.com/"
+          href="https://hrm.cog-techs.com/"
           className="w-full bg-card rounded-xl border border-border px-4 py-3.5 flex items-center gap-3 mb-5 transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
           <Monitor aria-hidden="true" className="w-5 h-5 text-primary" />

@@ -13,7 +13,7 @@ export default defineConfig(() => ({
     proxy: {
       // 手机端与 PC 端共用同一套后端(pms-hr)，接口前缀 /hr-manage 转发到本地后端
       '/hr-manage': {
-        target: 'https://hrm.go-techs.com',
+        target: 'https://hrm.cog-techs.com',
         changeOrigin: true
       }
     }

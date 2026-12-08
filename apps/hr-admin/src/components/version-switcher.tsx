@@ -17,7 +17,7 @@ export function VersionSwitcher() {
         {t('PC版')}
       </span>
       <a
-        href="https://m-hrm.go-techs.com/"
+        href="https://m-hrm.cog-techs.com/"
         className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
       >
         <Smartphone aria-hidden="true" className="h-3 w-3" />
