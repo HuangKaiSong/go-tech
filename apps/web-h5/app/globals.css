@@ -9,10 +9,6 @@
 @source "../../../packages/ui/src/**/*.{ts,tsx}";
 @source "../../../packages/web/package-ui/src/**/*.{ts,tsx}";
 
-.site-header-surface {
-  background-color: #0c0a09cc;
-}
-
 /* 应用本地品牌色，配合 bg-[hsl(var(--whatsapp))] 使用 */
 :root {
   --whatsapp: 142 70% 45%;

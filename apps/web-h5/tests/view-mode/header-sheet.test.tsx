@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { ComponentProps } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 import Header from '@/app/components/v2/Header';
 
@@ -18,6 +19,16 @@ vi.mock('@/contexts/ProductSelectionContext', () => ({ useProductSelection: () =
 vi.mock('@/contexts/TrialWindowContext', () => ({ useTrialWindow: () => ({ openPmsCallback: vi.fn() }) }));
 vi.mock('@/contexts/view-mode-context', () => ({ useViewMode: () => ({ isMobile: true, setMode: vi.fn() }) }));
 vi.mock('@go-tech/web-ui', () => ({ toast: { error: vi.fn() } }));
+
+it('renders both header backgrounds before loading stylesheets', () => {
+  const markup = document.createElement('template');
+  markup.innerHTML = renderToStaticMarkup(<Header />);
+  const header = markup.content.querySelector<HTMLElement>('.site-header');
+  const content = header?.querySelector<HTMLElement>(':scope > div');
+
+  expect(header?.style.backgroundColor).toBe('rgba(12, 10, 9, 0.8)');
+  expect(content?.style.backgroundColor).toBe('rgba(12, 10, 9, 0.8)');
+});
 
 describe('header sheet focus restoration', () => {
   it.each([
