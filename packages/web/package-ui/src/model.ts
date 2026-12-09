@@ -16,6 +16,7 @@ export interface PackageCardPlan {
   billingLabel?: string;
   billingMode?: PackageBillingMode;
   capacityLabel?: string;
+  capacitySize?: number;
   count?: number;
   features?: readonly string[];
   isRecommended?: boolean;
@@ -35,11 +36,11 @@ type AddonCounts = Pick<PackageDetail, 'dataCount'> & Partial<Record<(typeof ent
 
 type AddonCardSource = Pick<PackageAddon, 'itemName' | 'itemType' | 'price'> & {
   detail?: Pick<PackageDetail, 'billingLabel' | 'billingMode' | 'features' | 'summary'> &
-    AddonCounts & { menu?: readonly PackageCardMenuItem[] };
+    AddonCounts & { capacitySize?: number; menu?: readonly PackageCardMenuItem[] };
 };
 
 export function getAddonCount(detail: AddonCounts, itemType: number) {
-  if (itemType !== 4) return detail.dataCount;
+  if (itemType !== 4 && itemType !== 6) return detail.dataCount;
 
   let total: number | undefined;
   for (const key of entryCountKeys) {
@@ -54,7 +55,8 @@ export function toAddonCardPlan(addon: AddonCardSource, product: PackageBizCode)
   return {
     billingLabel: detail.billingLabel,
     billingMode: detail.billingMode ?? (product === 'hr' ? 'employee_month' : 'unit_month'),
-    count: [2, 3, 4, 5].includes(addon.itemType) ? getAddonCount(detail, addon.itemType) : undefined,
+    capacitySize: detail.capacitySize,
+    count: [2, 3, 4, 5, 6].includes(addon.itemType) ? getAddonCount(detail, addon.itemType) : undefined,
     features: detail.features,
     itemType: addon.itemType,
     menu: detail.menu,
@@ -126,12 +128,15 @@ export function getHrFeatureGroups(menu: readonly PackageCardMenuItem[] = []) {
 export const getBillingLabel = (plan: Pick<PackageCardPlan, 'billingLabel' | 'billingMode'>) =>
   plan.billingLabel || billingLabels[plan.billingMode ?? 'year'];
 
+const isValidQuota = (value: number | undefined) => value !== undefined && Number.isSafeInteger(value) && value >= 0;
+
 export function getAddonBillingLabel({
   billingLabel,
   billingMode,
+  capacitySize,
   count,
   itemType
-}: Pick<PackageCardPlan, 'billingLabel' | 'billingMode' | 'count' | 'itemType'>) {
+}: Pick<PackageCardPlan, 'billingLabel' | 'billingMode' | 'capacitySize' | 'count' | 'itemType'>) {
   const customLabel = typeof billingLabel === 'string' ? billingLabel.trim() : '';
   if (customLabel) return customLabel;
 
@@ -139,6 +144,11 @@ export function getAddonBillingLabel({
   if (itemType === 4 || itemType === 5) {
     const unit = itemType === 5 ? 'GB' : '条';
     return hasCount ? `${count}${unit} / 月` : `每${unit} / 月`;
+  }
+  if (itemType === 6) {
+    const capacity = isValidQuota(capacitySize) ? `${capacitySize}GB` : '容量';
+    const entries = isValidQuota(count) ? `${count}条` : '条目';
+    return `${capacity} + ${entries} / 月`;
   }
   if (itemType === 2) return ' 月';
   if (itemType === 3 && hasCount) {

@@ -77,7 +77,7 @@ test('addon quantity labels follow itemType without changing saved fields', () =
 });
 
 test('custom addon billing labels override the defaults across all item types and both card layouts', () => {
-  for (const itemType of [1, 2, 3, 4, 5]) {
+  for (const itemType of [1, 2, 3, 4, 5, 6]) {
     const addon: PackageCardPlan = { ...plan, itemType, packageKind: 'addon', billingLabel: '  每組 / 季  ' };
     assert.equal(getAddonBillingLabel(addon), '每組 / 季');
     assert.equal(getAddonBillingLabel({ ...addon, billingLabel: '   ' }), getAddonBillingLabel({ ...plan, itemType }));
