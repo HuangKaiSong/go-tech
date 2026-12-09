@@ -22,7 +22,7 @@ import { useId, useState } from 'react';
 import type { PackageAddonItem } from '@/mocks/packages';
 import { FormField, NumberField } from './package-fields';
 import { PackageMenuEditor } from './package-menu-editor';
-import { splitFeatures } from './package-model';
+import { addonItemTypes, entryCountFields, getAddonQuotaIssue, isValidCount, splitFeatures } from './package-model';
 import type { MenuNode } from './package-model';
 
 type AddonFormValue = {
@@ -41,32 +41,18 @@ const createAddon = (): AddonFormValue => ({
   price: 0
 });
 
-const entryCountFields = [
-  { key: 'customerCount', label: '客户条目数量' },
-  { key: 'consultCount', label: '问盘条目数量' },
-  { key: 'contractCount', label: '合同条目数量' },
-  { key: 'followCount', label: '跟进单条目数量' },
-  { key: 'invoiceCount', label: '发票条目数量' }
-] as const;
-
+const legacyTypeLabels: Partial<Record<number, string>> = { 4: '条目', 5: '容量' };
 const usesMenu = (itemType: number) => itemType === 2;
-const usesQuantity = (itemType: number) => itemType === 3 || itemType === 4 || itemType === 5;
-const addonItemTypes = new Set([2, 3, 4, 5]);
-
-const isValidCount = (count: number) => Number.isSafeInteger(count) && count >= 0;
+const usesQuantity = (itemType: number) => addonItemTypes.includes(itemType) && !usesMenu(itemType);
+const usesEntryCounts = (itemType: number) => itemType === 4 || itemType === 6;
 
 const getAddonFormError = ({ detail, itemName, itemType, price }: PackageAddonItem) => {
   const requiresQuantity = usesQuantity(itemType);
   if (!itemName) return '請輸入功能名稱';
   if (itemName.length > 30) return '功能名稱不可超過 30 字';
-  if (!addonItemTypes.has(itemType)) return '請選擇有效的功能類型';
-  if (itemType === 4) {
-    for (const { key, label } of entryCountFields) {
-      const count = detail[key];
-      if (count !== undefined && !isValidCount(count)) return `${label}必須為有效的非負整數`;
-    }
-    if (!Number.isSafeInteger(detail.dataCount)) return '合計条目數量過大';
-  }
+  if (!addonItemTypes.includes(itemType)) return '請選擇有效的功能類型';
+  const quotaIssue = getAddonQuotaIssue(detail, itemType);
+  if (quotaIssue) return quotaIssue.message;
   if (requiresQuantity && !isValidCount(detail.dataCount)) return '數量必須為非負整數';
   if (usesMenu(itemType) && !detail.menu?.length) return '請至少綁定一項菜單';
   if (!Number.isFinite(price) || price < 0) return '價格必須為有效的非負金額';
@@ -91,7 +77,7 @@ const parseAddonFormValue = (
     packageKind: 'addon',
     summary: formValue.detail.summary?.trim() ?? ''
   };
-  if (itemType !== 4) {
+  if (!usesEntryCounts(itemType)) {
     for (const { key } of entryCountFields) delete detail[key];
   }
   const value = { ...formValue, bizCode, detail, itemName: formValue.itemName.trim(), itemType };
@@ -118,6 +104,7 @@ export function PackageAddonsEditor({
   const fieldPrefix = useId();
   const itemType = Number(formValue.itemType);
   const requiresQuantity = usesQuantity(itemType);
+  const combinedQuota = itemType === 6;
   const billingLabel = getAddonBillingLabel(toAddonCardPlan({ ...formValue, itemType }, product));
 
   const closeDialog = () => {
@@ -267,29 +254,50 @@ export function PackageAddonsEditor({
               <Select
                 value={formValue.itemType}
                 onValueChange={value => {
-                  setFormValue(previous => ({ ...previous, itemType: value }));
+                  setFormValue(previous => ({
+                    ...previous,
+                    itemType: value,
+                    detail: combinedQuota ? { ...previous.detail, capacitySize: undefined } : previous.detail
+                  }));
                   setError('');
                 }}
               >
                 <SelectTrigger id={`${fieldPrefix}-type`}>
-                  <SelectValue />
+                  <SelectValue>{legacyTypeLabels[itemType]}</SelectValue>
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="2">權限</SelectItem>
                   <SelectItem value="3">數量</SelectItem>
-                  <SelectItem value="4">条目</SelectItem>
-                  <SelectItem value="5">容量</SelectItem>
-                  {/* <SelectItem value="3">權限／數量</SelectItem> */}
+                  {/* <SelectItem value="4">条目</SelectItem> */}
+                  {/* <SelectItem value="5">容量</SelectItem> */}
+                  <SelectItem value="6">容量/条目</SelectItem>
                 </SelectContent>
               </Select>
             </div>
             <div className={requiresQuantity ? 'grid grid-cols-2 gap-4' : undefined}>
-              {itemType === 4 &&
+              {combinedQuota && (
+                <NumberField
+                  id={`${fieldPrefix}-capacity`}
+                  label="容量"
+                  byte
+                  required
+                  value={formValue.detail.capacitySize}
+                  onChange={value => {
+                    setFormValue(previous => ({
+                      ...previous,
+                      detail: { ...previous.detail, capacitySize: value }
+                    }));
+                    setError('');
+                  }}
+                />
+              )}
+              {usesEntryCounts(itemType) &&
                 entryCountFields.map(({ key, label }) => (
                   <NumberField
                     key={key}
                     id={`${fieldPrefix}-${key}`}
                     label={label}
+                    required={combinedQuota}
                     value={formValue.detail[key]}
                     onChange={value => {
                       setFormValue(previous => ({
@@ -300,7 +308,7 @@ export function PackageAddonsEditor({
                     }}
                   />
                 ))}
-              {requiresQuantity && itemType !== 4 && (
+              {requiresQuantity && !usesEntryCounts(itemType) && (
                 <NumberField
                   id={`${fieldPrefix}-count`}
                   label="數量"

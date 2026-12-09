@@ -250,22 +250,31 @@ test('catalog preserves empty product arrays when no valid packages exist', () =
 });
 
 test('catalog retains numeric and string capacity and entry types for card display', () => {
-  const additionalItems = [4, '4', 5, '5', 6].map(itemType => ({
+  const combinedDetail = {
+    capacitySize: 15,
+    customerCount: 1,
+    consultCount: 2,
+    contractCount: 3,
+    followCount: 4,
+    invoiceCount: 0
+  };
+  const additionalItems = [4, '4', 5, '5', 6, '6', 7].map(itemType => ({
     itemName: `資源${itemType}`,
     itemType,
     price: 1.25,
-    detail: JSON.stringify({ dataCount: 10 })
+    detail: JSON.stringify(Number(itemType) === 6 ? combinedDetail : { dataCount: 10 })
   }));
   const catalog = buildPackageCatalog({ data: [{ ...plan, bizCode: 'hr', additionalItems }] });
   const addons = catalog.hr[0].additionalItems ?? [];
   assert.deepEqual(
     addons.map(addon => addon.itemType),
-    [4, 4, 5, 5]
+    [4, 4, 5, 5, 6, 6]
   );
   for (const addon of addons) {
     const card = toAddonCardPlan(addon, 'hr');
     assert.equal(card.itemType, addon.itemType);
     assert.equal(card.count, 10);
     assert.equal(card.price, 1.25);
+    if (addon.itemType === 6) assert.equal(getAddonBillingLabel(card), '15GB + 10条 / 月');
   }
 });

@@ -1,6 +1,7 @@
+import { getAddonCount } from '@go-tech/package-ui/model';
 import type { PackageCardPlan } from '@go-tech/package-ui/model';
 import { z } from 'zod';
-import type { PackageItem, PackageMenuItem } from '@/mocks/packages';
+import type { PackageAddonItem, PackageItem, PackageMenuItem } from '@/mocks/packages';
 
 type PriceKey = 'price' | 'priceA' | 'priceB' | 'priceC';
 
@@ -30,6 +31,35 @@ const descriptionText = z
   .max(120)
   .nullish()
   .transform(value => value ?? '');
+
+export const addonItemTypes = [2, 3, 4, 5, 6];
+
+export const entryCountFields = [
+  { key: 'customerCount', label: '客户条目数量' },
+  { key: 'consultCount', label: '问盘条目数量' },
+  { key: 'contractCount', label: '合同条目数量' },
+  { key: 'followCount', label: '跟进单条目数量' },
+  { key: 'invoiceCount', label: '发票条目数量' }
+] as const;
+
+export const isValidCount = (count: number | undefined) =>
+  count !== undefined && Number.isSafeInteger(count) && count >= 0;
+
+export function getAddonQuotaIssue(detail: PackageAddonItem['detail'], itemType: number) {
+  if (itemType !== 4 && itemType !== 6) return;
+  if (itemType === 6 && !isValidCount(detail.capacitySize)) {
+    return { path: ['detail', 'capacitySize'], message: '容量大小必須為有效的非負整數' };
+  }
+  for (const { key, label } of entryCountFields) {
+    const count = detail[key];
+    if ((itemType === 6 || count !== undefined) && !isValidCount(count)) {
+      return { path: ['detail', key], message: `${label}必須為有效的非負整數` };
+    }
+  }
+  if (!Number.isSafeInteger(getAddonCount(detail, itemType))) {
+    return { path: ['detail', 'dataCount'], message: '合計条目數量過大' };
+  }
+}
 
 const menuItemSchema = z
   .object({
@@ -124,13 +154,22 @@ const addonItemSchema = z
   })
   .loose()
   .superRefine((addon, context) => {
-    if (![2, 3, 4, 5].includes(addon.itemType)) {
+    if (!addonItemTypes.includes(addon.itemType)) {
       context.addIssue({ code: 'custom', message: 'Invalid item type', path: ['itemType'] });
     }
     if (addon.itemType === 2 && addon.detail.menu.length === 0) {
       context.addIssue({ code: 'custom', message: 'Menu is required', path: ['detail', 'menu'] });
     }
-  });
+    if (addon.itemType === 6) {
+      const quotaIssue = getAddonQuotaIssue(addon.detail, addon.itemType);
+      if (quotaIssue) context.addIssue({ code: 'custom', ...quotaIssue });
+    }
+  })
+  .transform(addon =>
+    addon.itemType === 6
+      ? { ...addon, detail: { ...addon.detail, dataCount: getAddonCount(addon.detail, addon.itemType) ?? 0 } }
+      : addon
+  );
 
 const packageSchema = z.object({
   bizCode: z.enum(['hr', 'pms']),
@@ -215,8 +254,9 @@ export function buildPackagePayload(draft: PackageDraft, menuTree: MenuNode[] = 
       throw new Error(detailErrorMessages[String(issue.path[1])] ?? '請檢查展示設定的格式');
     }
     if (issue?.path[0] === 'additionalItems' && typeof issue.path[1] === 'number') {
-      const field = issue.path[2] === 'detail' ? issue.path[3] : issue.path[2];
-      throw new Error(`第 ${issue.path[1] + 1} 項附加功能：${addonErrorMessages[String(field)] ?? '請檢查設定'}`);
+      const field = String(issue.path[2] === 'detail' ? issue.path[3] : issue.path[2]);
+      const message = addonErrorMessages[field] ?? detailErrorMessages[field] ?? '請檢查設定';
+      throw new Error(`第 ${issue.path[1] + 1} 項附加功能：${message}`);
     }
     throw new Error('請填寫完整資料，所有價格必須為有效的非負金額');
   }

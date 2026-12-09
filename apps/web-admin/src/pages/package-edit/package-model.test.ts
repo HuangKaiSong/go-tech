@@ -269,7 +269,7 @@ test('uses itemType to control addon quantity and menu requirements', () => {
     () =>
       buildPackagePayload({
         ...plan,
-        additionalItems: [{ itemName: '未知類型', itemType: 6, price: 20, detail: { dataCount: 1, menu: [] } }]
+        additionalItems: [{ itemName: '未知類型', itemType: 7, price: 20, detail: { dataCount: 1, menu: [] } }]
       }),
     /功能類型/
   );
@@ -479,3 +479,43 @@ for (const itemType of [4, 5]) {
     }
   });
 }
+
+test('round-trips combined addon quotas and validates every required value', () => {
+  const detail = {
+    capacitySize: 15,
+    customerCount: 1,
+    consultCount: 2,
+    contractCount: 3,
+    followCount: 4,
+    invoiceCount: 0,
+    dataCount: 999
+  };
+  const addon = { itemName: '額外資源', itemType: 6, price: 1.25, detail };
+  const saved = buildPackagePayload({ ...plan, additionalItems: [addon] }).additionalItems[0];
+  const reloaded = parsePackage({ ...plan, additionalItems: [{ ...saved, itemType: '6' }] }).additionalItems[0];
+  assert.equal(reloaded.itemType, 6);
+  assert.deepEqual(reloaded.detail, saved.detail);
+  assert.deepEqual(reloaded.detail, { ...saved.detail, ...detail, dataCount: 10 });
+  assert.throws(
+    () =>
+      buildPackagePayload({ ...plan, additionalItems: [{ ...addon, detail: { ...detail, capacitySize: undefined } }] }),
+    /容量大小/
+  );
+  assert.throws(
+    () =>
+      buildPackagePayload({ ...plan, additionalItems: [{ ...addon, detail: { ...detail, invoiceCount: undefined } }] }),
+    /发票条目/
+  );
+  assert.throws(
+    () => buildPackagePayload({ ...plan, additionalItems: [{ ...addon, detail: { ...detail, consultCount: 1.5 } }] }),
+    /问盘条目/
+  );
+  assert.throws(
+    () =>
+      buildPackagePayload({
+        ...plan,
+        additionalItems: [{ ...addon, detail: { ...detail, customerCount: Number.MAX_SAFE_INTEGER } }]
+      }),
+    /數量/
+  );
+});

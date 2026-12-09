@@ -135,26 +135,49 @@ test('keeps the legacy total when an entry addon has no individual counts', () =
   ]);
 });
 
-test('creates an entry addon with only the configured counts', () => {
+test('creates a combined addon only after capacity and every entry count are filled in', () => {
   const scrollIntoView = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'scrollIntoView');
   Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', { configurable: true, value: vi.fn() });
   try {
-    const onChange = vi.fn();
+    const onChange = vi.fn<(values: PackageAddonItem[]) => void>();
     render(<PackageAddonsEditor additionalItems={[]} onChange={onChange} product="pms" tree={[]} />);
     fireEvent.click(screen.getByRole('button', { name: '新增附加功能' }));
     const dialog = within(screen.getByRole('dialog'));
-    fireEvent.change(dialog.getByRole('textbox', { name: '功能名稱' }), { target: { value: '額外条目' } });
+    const save = dialog.getByRole('button', { name: '保存' });
+    fireEvent.change(dialog.getByRole('textbox', { name: '功能名稱' }), { target: { value: '額外資源' } });
     fireEvent.keyDown(dialog.getByRole('combobox', { name: '功能類型' }), { key: 'Enter' });
-    fireEvent.click(screen.getByRole('option', { name: '条目' }));
+    expect(screen.queryByRole('option', { name: '条目' })).toBeNull();
+    expect(screen.queryByRole('option', { name: '容量' })).toBeNull();
+    fireEvent.click(screen.getByRole('option', { name: '容量/条目' }));
 
+    const capacity = dialog.getByRole('spinbutton', { name: '容量' });
+    expect(capacity).toBeRequired();
+    fireEvent.click(save);
+    expect(dialog.getByRole('alert')).toHaveTextContent('容量大小必須為有效的非負整數');
+    fireEvent.change(capacity, { target: { value: '10' } });
+    fireEvent.change(dialog.getByRole('spinbutton', { name: '客户条目数量' }), { target: { value: '1' } });
+    fireEvent.change(dialog.getByRole('spinbutton', { name: '问盘条目数量' }), { target: { value: '2' } });
+    fireEvent.change(dialog.getByRole('spinbutton', { name: '合同条目数量' }), { target: { value: '3' } });
     fireEvent.change(dialog.getByRole('spinbutton', { name: '跟进单条目数量' }), { target: { value: '4' } });
+    fireEvent.click(save);
+    expect(dialog.getByRole('alert')).toHaveTextContent('发票条目数量必須為有效的非負整數');
+    expect(onChange).not.toHaveBeenCalled();
+
     fireEvent.change(dialog.getByRole('spinbutton', { name: '发票条目数量' }), { target: { value: '0' } });
-    expect(dialog.getByRole('status')).toHaveTextContent('4条 / 月');
-    fireEvent.click(dialog.getByRole('button', { name: '保存' }));
+    expect(dialog.getByRole('status')).toHaveTextContent('10GB + 10条 / 月');
+    fireEvent.click(save);
     expect(onChange).toHaveBeenCalledWith([
       expect.objectContaining({
-        itemType: 4,
-        detail: expect.objectContaining({ dataCount: 4, followCount: 4, invoiceCount: 0 })
+        itemType: 6,
+        detail: expect.objectContaining({
+          capacitySize: 10,
+          dataCount: 10,
+          customerCount: 1,
+          consultCount: 2,
+          contractCount: 3,
+          followCount: 4,
+          invoiceCount: 0
+        })
       })
     ]);
   } finally {
