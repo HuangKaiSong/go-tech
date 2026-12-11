@@ -26,7 +26,7 @@ import { isNotifiedClientHttpError } from '@/lib/client-http/client-http-error';
 import { DynamicText } from '../../components/DynamicI18nText.client';
 import { OrderItemTypeEnum, OrderTypeEnum } from '../../constants/order';
 import type { MyOrder } from '../../constants/order-response';
-import { DAYSPERMONTH, PayTypeEnum, stashWebManagedCashier } from '../../constants/payment';
+import { PayTypeEnum, stashWebManagedCashier } from '../../constants/payment';
 import { type PromotionOption } from '../../constants/promotion';
 import { usePromotions } from '../../hooks/usePromotions';
 import { PromotionSection } from './PromotionSection';
@@ -132,7 +132,7 @@ export const AddService: FC<AddServiceProps> = ({
   };
 
   const calculateAddonsTotal = () => {
-    const { daysRemaining, ratio } = getProrationInfo();
+    const { ratio } = getProrationInfo();
 
     return Object.entries(selectedServices).reduce((sum, [id, qty]) => {
       const service = valueAddedServices.find(s => s.id === id);
@@ -140,7 +140,7 @@ export const AddService: FC<AddServiceProps> = ({
       if (service) {
         price = service.price;
       }
-      const subTotal = service ? Math.floor((price / DAYSPERMONTH) * daysRemaining * ratio * qty * 100) / 100 : 0;
+      const subTotal = service ? Math.floor(price * ratio * qty * 100) / 100 : 0;
       // 計算增值服務金額
       return sum + subTotal;
     }, 0);
@@ -344,11 +344,10 @@ export const AddService: FC<AddServiceProps> = ({
                         <div className="mt-2 pt-2 border-t text-right text-sm text-muted-foreground">
                           <DynamicText text="小計：" />
                           <span className="font-medium text-foreground">
-                            ${Math.floor((price / DAYSPERMONTH) * daysRemaining * ratio * quantity * 100) / 100} HKD
+                            ${Math.floor(price * ratio * quantity * 100) / 100} HKD
                           </span>
                           <span className="ml-2 text-xs">
-                            <DynamicText text="（單價" /> ${((price / DAYSPERMONTH) * daysRemaining).toLocaleString()} x{' '}
-                            {(ratio * 100).toFixed(2)}%）
+                            <DynamicText text="（單價" /> ${price} x {(ratio * 100).toFixed(2)}%）
                           </span>
                         </div>
                       )}
