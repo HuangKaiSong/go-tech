@@ -11,8 +11,10 @@ function nodeTests(directory) {
 }
 
 // The existing suite uses both node:test and Vitest; run each with its own runner.
-const legacy = spawnSync('tsx', ['--test', 'proxy.test.ts', ...nodeTests('lib'), ...nodeTests('app')], {
-  stdio: 'inherit'
-});
+const legacy = spawnSync(
+  'tsx',
+  ['--test', 'scripts/start-standalone.test.cjs', 'proxy.test.ts', ...nodeTests('lib'), ...nodeTests('app')],
+  { stdio: 'inherit' }
+);
 const components = spawnSync('vitest', ['run'], { stdio: 'inherit' });
 process.exit(legacy.status === 0 && components.status === 0 ? 0 : 1);

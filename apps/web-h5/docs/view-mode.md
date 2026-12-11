@@ -27,8 +27,13 @@ WhatsApp 按钮会变透明，模式切换器会失去固定定位并落到页�
 
 应用 `build`、根目录 `build:h5` 和 PM2 使用的 standalone 启动入口都会运行
 `scripts/check-build-css.cjs`，缺少关键规则时直接报错。根目录校验在 Turbo 之后执行，缓存命中时也不会跳过。
-线上发布从仓库根目录执行 `pnpm build:h5`，成功后再执行
-`pm2 restart ecosystem.config.cjs --only go-tech-next --update-env`。
+PM2 从 `apps/web-h5/.h5-standalone/<BUILD_ID>` 加载该次构建的服务端代码和静态资源。
+升级到此启动脚本时，先用现有完整的 `.next` 产物重启 `go-tech-next` 一次，然后再执行下一次构建。
+如果现有产物不完整，在独立目录完成构建后再切换。
+
+后续发布从仓库根目录执行 `pnpm build:h5`，该命令会准备好新发布目录。成功后执行
+`pm2 restart ecosystem.config.cjs --only go-tech-next --update-env`，并验证 `/api/runtime-config` 和实际页面。
+可按需清理已停止实例对应的 `.h5-standalone` 版本，保留正在运行的版本和所需的回滚版本。
 发布后需确认 HTML 与 `/_next/static/` 来自同一次构建；若仍引用旧 CSS，应检查部署目录及反向代理/CDN 缓存。
 
 ```bash

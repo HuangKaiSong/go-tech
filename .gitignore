@@ -108,3 +108,5 @@ MIGRATION_PLAN.md
 /apps/web-h5/data/page-blocks/
 
 /apps/web-h5/data/runtime-config/
+/apps/web-h5/data/translations/
+/apps/web-h5/.h5-standalone/
