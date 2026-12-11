@@ -22,7 +22,7 @@ const systemPlan = [
     mark: 'pms',
     icon: Building2,
     badge: '物業 / 租務',
-    title: 'GO-PMS 物業租務管理系統',
+    title: 'COG-PMS 物業租務管理系統',
     description: '按物業單位數量開通，涵蓋租約、單位、水電、會計等完整租務流程。',
     features: [
       {
@@ -64,7 +64,7 @@ const systemPlan = [
     mark: 'hr',
     icon: Users,
     badge: '人事 / 薪酬',
-    title: 'GO-HR 人力資源管理系統',
+    title: 'COG-HR 人力資源管理系統',
     description: '以「基礎版」為兜底套餐（包含人事管理所有功能），再按需加購發薪管理、日常管理、發展與績效模塊。',
     features: [
       {
