@@ -201,7 +201,7 @@
     "contactUs": "Contact Us"
   },
   "Nav": {
-    "gotoPms": "Go to GO-PMS",
+    "gotoPms": "Go to COG-PMS",
     "gotoProduct": "Go to {product}",
     "selectTenant": "Select Tenant",
     "coreAdvantages": "Core Advantages",

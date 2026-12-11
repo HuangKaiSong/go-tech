@@ -11,7 +11,7 @@ const previews = [
     title: '強大的系統儀表板，一眼看懂全局',
     description: '所有物業數據、租務狀態、合約提醒與部門操作，全部集中在一個直觀的介面',
     image: dashboardPreview,
-    imageAlt: 'GO-PMS 系統儀表板預覽',
+    imageAlt: 'COG-PMS 系統儀表板預覽',
     muted: true,
     highlights: [
       {
@@ -39,7 +39,7 @@ const previews = [
     title: '合同列表管理，租務流程一目瞭然',
     description: '從新增合同、租務確認到客戶簽署，完整的合同生命週期管理，讓每一份合同都清晰可追蹤',
     image: contractListPreview,
-    imageAlt: 'GO-PMS 合同列表頁面預覽',
+    imageAlt: 'COG-PMS 合同列表頁面預覽',
     muted: false,
     highlights: [
       {
@@ -67,7 +67,7 @@ const previews = [
     title: '客戶列表管理，客戶關係盡在掌握',
     description: '從新客戶轉化為長期「舊客」（回頭客），全生命週期客戶檔案管理，讓每一位客戶都被妥善追蹤與服務',
     image: customerListPreview,
-    imageAlt: 'GO-PMS 客戶列表頁面預覽',
+    imageAlt: 'COG-PMS 客戶列表頁面預覽',
     muted: true,
     highlights: [
       {

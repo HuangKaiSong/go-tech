@@ -49,7 +49,7 @@ export const systemFeaturesContent = {
   pms: {
     overviewTitle: '系統功能簡介',
     overviewDesc:
-      '從物業建檔、租約簽署、租金收支到客戶跟進，GO-PMS 以四大核心模組串連日常租務流程，一套系統管理所有物業資產。',
+      '從物業建檔、租約簽署、租金收支到客戶跟進，COG-PMS 以四大核心模組串連日常租務流程，一套系統管理所有物業資產。',
     modules: [
       {
         icon: Building2,

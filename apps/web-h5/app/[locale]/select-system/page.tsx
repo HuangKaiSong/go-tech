@@ -14,7 +14,7 @@ import { isNotifiedClientHttpError } from '@/lib/client-http/client-http-error';
 const systems = [
   {
     key: 'pms',
-    name: 'GO-PMS 租務系統',
+    name: 'COG-PMS 租務系統',
     tag: '物業 · 租務 · 場務',
     desc: '物業、租約、跟進、水電與會計一站式管理，讓租務團隊高效協作。',
     points: ['物業與單位管理', '合約到期與續租提醒', '跟進工單與客服列表', '水電與會計對接'],
@@ -22,7 +22,7 @@ const systems = [
   },
   {
     key: 'hr',
-    name: 'GO-HR 人力資源系統',
+    name: 'COG-HR 人力資源系統',
     tag: '人事 · 薪資 · 績效',
     desc: '員工資料、入職離職、考勤假期、薪資績效與培訓管理，一站式處理。',
     points: ['員工與入離職管理', '考勤打卡與假期審批', '薪資計算與發薪管理', '績效評估與培訓記錄'],

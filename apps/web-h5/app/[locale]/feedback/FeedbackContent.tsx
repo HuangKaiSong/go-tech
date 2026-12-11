@@ -51,8 +51,8 @@ interface Props {
 }
 
 const systemTabs: { description: string; id: FeedbackSystem; label: string }[] = [
-  { id: 'pms', label: 'GO-PMS 物業管理', description: '租務、場務、會計與客服相關需求' },
-  { id: 'hr', label: 'GO-HR 人力資源', description: '人事、考勤、薪資、績效與培訓相關需求' }
+  { id: 'pms', label: 'COG-PMS 物業管理', description: '租務、場務、會計與客服相關需求' },
+  { id: 'hr', label: 'COG-HR 人力資源', description: '人事、考勤、薪資、績效與培訓相關需求' }
 ];
 
 /** Kebab-case → PascalCase: building-2 → Building2 */

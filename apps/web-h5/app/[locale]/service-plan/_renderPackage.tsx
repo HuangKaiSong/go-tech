@@ -73,7 +73,7 @@ export default function Page({ packages, product }: { packages: ExtendedPackages
         </div>
         <div className={`text-center mt-8 mx-auto ${product === 'hr' ? 'max-w-4xl' : 'max-w-2xl'}`}>
           <h2 className="text-2xl font-bold text-foreground mb-2">
-            <DynamicText text={product === 'hr' ? 'GO-HR 人力資源管理系統' : 'GO-PMS 物業租務管理系統'} />
+            <DynamicText text={product === 'hr' ? 'COG-HR 人力資源管理系統' : 'COG-PMS 物業租務管理系統'} />
           </h2>
           <p className="text-muted-foreground text-sm">
             <DynamicText

@@ -102,7 +102,7 @@ const SelectAccount = () => {
               type="button"
             >
               <Building aria-hidden="true" className="h-4 w-4" />
-              GO-PMS
+              COG-PMS
             </button>
             <button
               aria-pressed={product === 'hr'}
