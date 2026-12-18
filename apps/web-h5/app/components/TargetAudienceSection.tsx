@@ -179,7 +179,9 @@ const TargetAudienceSection = ({ initialBlocks }: { initialBlocks?: PageBlock[] 
                   </div>
                   <h3 className="text-lg font-bold text-foreground">{f.zh}</h3>
                   <p className="text-xs font-medium text-primary mt-1 mb-3">{f.en}</p>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{f.desc}</p>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    <DynamicText text={f.desc} />
+                  </p>
                 </div>
               ))}
             </SwipeRow>
