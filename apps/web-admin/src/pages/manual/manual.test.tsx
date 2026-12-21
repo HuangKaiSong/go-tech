@@ -1,4 +1,5 @@
 /** 验证保存、预览、发布及未保存修改的确认流程，接口由测试替身提供。 */
+import { toast } from '@go-tech-frontend/ui';
 import { type ManualAdminData, defaultManualSettings, emptyDocument } from '@go-tech/manual-content/model';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { RouterProvider, createMemoryRouter } from 'react-router-dom';
@@ -61,6 +62,7 @@ beforeEach(() => {
 });
 afterEach(() => {
   cleanup();
+  vi.restoreAllMocks();
   vi.unstubAllGlobals();
 });
 function setup() {
@@ -75,6 +77,29 @@ function setup() {
   return router;
 }
 describe('manual management workflow', () => {
+  it('shows all invalid fields when creating a guide and drops corrected fields on retry', async () => {
+    const notify = vi.spyOn(toast, 'error');
+    setup();
+    fireEvent.click(await screen.findByRole('button', { name: '新增指南' }));
+    const save = await screen.findByRole('button', { name: '儲存草稿' });
+    fireEvent.click(save);
+    expect(notify).toHaveBeenCalledWith('請輸入標題。請輸入 URL 標識。');
+
+    fireEvent.change(screen.getByLabelText('標題'), { target: { value: '新指南' } });
+    fireEvent.change(screen.getByLabelText(/URL 標識/), { target: { value: 'Bad--slug' } });
+    fireEvent.click(save);
+    expect(notify).toHaveBeenLastCalledWith(expect.stringMatching(/^URL 標識.*小寫英文字母.*getting-started/));
+    expect(commands).toHaveLength(0);
+  });
+  it('blocks saving an existing guide with a fractional sort order', async () => {
+    const notify = vi.spyOn(toast, 'error');
+    setup();
+    fireEvent.click(await screen.findByRole('button', { name: /首次登入/ }));
+    fireEvent.change(await screen.findByLabelText(/排序/), { target: { value: '1.5' } });
+    fireEvent.click(screen.getByRole('button', { name: '儲存草稿' }));
+    expect(notify).toHaveBeenCalledWith('排序必須是 0 至 100000 之間的整數。');
+    expect(commands).toHaveLength(0);
+  });
   it('saves drafts without publishing, previews saved content and explicitly publishes', async () => {
     setup();
     fireEvent.click(await screen.findByRole('button', { name: /首次登入/ }));

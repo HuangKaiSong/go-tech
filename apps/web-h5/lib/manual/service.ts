@@ -6,7 +6,8 @@ import {
   type ManualRecord,
   articleSchema,
   commandSchema,
-  draftSchemas
+  draftSchemas,
+  validateManualDraft
 } from '@go-tech/manual-content/model';
 import { and, eq, or } from 'drizzle-orm';
 import { cache } from 'react';
@@ -65,8 +66,8 @@ function parseCommand(input: unknown) {
 /** 仅新增和保存接受正文输入；发布始终使用数据库里已保存的草稿。 */
 function parseDraft(command: ManualCommand) {
   if (command.action !== 'create' && command.action !== 'save') return undefined;
-  const validated = draftSchemas[command.kind].safeParse(command.draft);
-  if (!validated.success) throw new ManualError(validated.error.issues[0]?.message ?? '內容格式無效');
+  const validated = validateManualDraft(command.kind, command.draft);
+  if (!validated.success) throw new ManualError(validated.message);
   return validated.data;
 }
 /** 集中生成状态变更：保存只改草稿，发布复制快照，下架移除公开内容。 */

@@ -4,7 +4,7 @@ import {
   type ManualCommand,
   type ManualKind,
   type ManualRecord,
-  draftSchemas
+  validateManualDraft
 } from '@go-tech/manual-content/model';
 import { useEffect, useState } from 'react';
 import { useUnsavedGuard } from '../content/use-unsaved-guard';
@@ -58,10 +58,12 @@ export function useManual() {
     const notice = mutationNotice(action);
     if (notice && !(await ask(notice))) return;
     const saves = action === 'save' || action === 'create';
-    const validation = draftSchemas[selection.kind].safeParse(selection.draft);
-    if (saves && !validation.success) {
-      toast.error(validation.error.issues[0]?.message ?? '內容格式無效');
-      return;
+    if (saves) {
+      const validation = validateManualDraft(selection.kind, selection.draft);
+      if (!validation.success) {
+        toast.error(validation.message);
+        return;
+      }
     }
     setBusy(true);
     try {

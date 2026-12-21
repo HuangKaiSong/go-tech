@@ -228,26 +228,38 @@ export const richDocumentSchema = z
       .strict()
       .refine(value => validTree(value.doc), '正文結構、圖片說明或連結無效')
   );
-const order = z.number().int().min(0).max(100_000);
+function draftText(label: string, max: number) {
+  return z.string(`${label}必須是文字`).trim().max(max, `${label}不可超過 ${max} 字`);
+}
+function requiredText(label: string, max: number) {
+  return draftText(label, max).min(1, `請輸入${label}`);
+}
+const orderError = '排序必須是 0 至 100000 之間的整數';
+const order = z.int(orderError).min(0, orderError).max(100_000, orderError);
+const categoryError = '請選擇有效的所屬主題';
 /** 主题草稿和发布快照使用相同契约，排序在发布后才影响前台。 */
 export const categorySchema = z
   .object({
-    name: z.string().trim().min(1).max(80),
-    desc: z.string().trim().max(500),
-    icon: z.enum(manualIcons),
+    name: requiredText('主題名稱', 80),
+    desc: draftText('主題說明', 500),
+    icon: z.enum(manualIcons, '請選擇有效的圖標'),
     sortOrder: order
   })
   .strict();
 /** 指南的完整内容契约；categoryId 属于当前快照，不能用草稿主题替代发布主题。 */
 export const articleSchema = z
   .object({
-    categoryId: z.number().int().positive(),
+    title: requiredText('標題', 200),
+    summary: draftText('摘要', 1000),
     slug: z
-      .string()
-      .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
-      .max(120),
-    title: z.string().trim().min(1).max(200),
-    summary: z.string().trim().max(1000),
+      .string('請輸入 URL 標識')
+      .min(1, { error: '請輸入 URL 標識', abort: true })
+      .max(120, { error: 'URL 標識不可超過 120 個字元', abort: true })
+      .regex(
+        /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
+        'URL 標識請使用小寫英文字母或數字，各段可用單一連字號分隔，例如 getting-started'
+      ),
+    categoryId: z.int(categoryError).positive(categoryError),
     sortOrder: order,
     body: richDocumentSchema
   })
@@ -255,12 +267,12 @@ export const articleSchema = z
 /** 只管理首页文案；支援按钮的固定业务目标不开放为任意 URL。 */
 export const settingsSchema = z
   .object({
-    title: z.string().trim().min(1).max(200),
-    subtitle: z.string().trim().max(500),
-    searchPlaceholder: z.string().trim().max(100),
-    supportTitle: z.string().trim().min(1).max(100),
-    supportDescription: z.string().trim().max(500),
-    supportButton: z.string().trim().min(1).max(80)
+    title: requiredText('首頁主標題', 200),
+    subtitle: draftText('首頁副標題', 500),
+    searchPlaceholder: draftText('搜尋佔位文案', 100),
+    supportTitle: requiredText('支援區標題', 100),
+    supportDescription: draftText('支援區說明', 500),
+    supportButton: requiredText('支援按鈕文案', 80)
   })
   .strict();
 export type ManualCategory = z.infer<typeof categorySchema>;
@@ -268,6 +280,21 @@ export type ManualArticle = z.infer<typeof articleSchema>;
 export type ManualSettings = z.infer<typeof settingsSchema>;
 export type ManualDraft = ManualCategory | ManualArticle | ManualSettings;
 export const draftSchemas = { category: categorySchema, article: articleSchema, settings: settingsSchema };
+
+/** 后台和接口按表单顺序一次提示所有错误，避免重复显示正文节点的底层校验信息。 */
+export function validateManualDraft(kind: ManualKind, draft: unknown) {
+  const result = draftSchemas[kind].safeParse(draft, {
+    error: issue => {
+      if (issue.path?.[0] !== 'body') return '草稿格式無效';
+      if (issue.code === 'too_big') return '指南正文內容過多，請縮短文字或減少段落';
+      return '指南正文含有不支援的格式，請移除格式後再試';
+    }
+  });
+  if (result.success) return result;
+  const messages = new Set(result.error.issues.map(issue => issue.message));
+  return { success: false as const, message: `${[...messages].join('。')}。` };
+}
+
 /** 管理接口的操作信封；是否需要正文、ID 和版本由服务层按操作进一步检查。 */
 export const commandSchema = z
   .object({

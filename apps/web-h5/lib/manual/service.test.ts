@@ -74,6 +74,15 @@ beforeEach(() => {
   vi.mocked(getDb).mockResolvedValue(db as unknown as Awaited<ReturnType<typeof getDb>>);
 });
 describe('manual mutations', () => {
+  it('returns field-specific draft errors before accessing the database', async () => {
+    await expect(
+      mutateManual({ kind: 'article', action: 'create', draft: { ...article, title: ' ', slug: '' } }, 9)
+    ).rejects.toMatchObject({ status: 400, message: '請輸入標題。請輸入 URL 標識。' });
+    await expect(
+      mutateManual({ kind: 'category', action: 'save', id: 1, version: 3, draft: { ...category, name: '' } }, 9)
+    ).rejects.toMatchObject({ status: 400, message: '請輸入主題名稱。' });
+    expect(getDb).not.toHaveBeenCalled();
+  });
   it('saves a draft without touching the online snapshot and checks version in SQL', async () => {
     await mutateManual(
       { kind: 'article', action: 'save', id: 1, version: 3, draft: { ...article, title: '新草稿' } },
