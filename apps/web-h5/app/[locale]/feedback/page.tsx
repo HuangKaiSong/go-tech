@@ -8,8 +8,8 @@ import FeedbackContent from './FeedbackContent';
 import { renderFeedbackPage } from './render-feedback-page';
 
 export const metadata: Metadata = {
-  description: '分享並支持你對 COG-TECHS 的想法',
-  title: 'COG-TECHS Feedback'
+  description: '分享並支持你對 Cog-Techs 的想法',
+  title: 'Cog-Techs Feedback'
 };
 
 async function FeedbackPageContent() {

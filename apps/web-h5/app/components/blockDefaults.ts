@@ -34,7 +34,7 @@ export const defaultHomeBlocks: PageBlock[] = [
         backgroundImage: '/images/hero-hr.jpg',
         backgroundImageAlt: '現代化辦公室團隊協作',
         title: '越多員工，\n越要高效管理！',
-        titleSecondary: 'COG-TECHS HR 人力資源管理系統',
+        titleSecondary: 'Cog-Techs HR 人力資源管理系統',
         subtitle: '一站式處理員工資料、入職離職、考勤假期、薪資績效及培訓管理，讓 HR 工作更簡單、更準確、更高效。',
         detailButtonText: '了解 HR 系統',
         detailButtonLink: '/system-features?product=hr',

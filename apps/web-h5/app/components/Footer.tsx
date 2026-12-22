@@ -41,9 +41,9 @@ const Footer = () => {
           <div className="text-center md:text-left">
             <div className="flex items-center justify-center md:justify-start gap-2 mb-3">
               <div className="relative w-10 h-10 rounded-full flex items-center justify-center">
-                <Image src="/images/cog-tech-logo.png" alt="logo" fill />
+                <Image src="/images/cog-tech-logo.svg" alt="logo" fill />
               </div>
-              <span className="text-lg font-bold">COG-TECHS</span>
+              <span className="text-lg font-bold">Cog-Techs</span>
             </div>
             <p className="text-white/70 text-sm mb-4">
               <DynamicText text="專業租務管理系統" />
@@ -89,7 +89,7 @@ const Footer = () => {
 
         <div className="border-t border-white/20 pt-5 md:pt-8 flex flex-col-reverse md:flex-row justify-between items-center gap-3 text-xs md:text-sm text-white/50">
           <p>
-            <DynamicText text="© 2024 COG-TECHS 版權所有" />
+            <DynamicText text="© 2024 Cog-Techs 版權所有" />
           </p>
           <p className="font-semibold text-primary text-center">
             <DynamicText text="Cog Techs — 租務數碼，一 Cog 到位。" />

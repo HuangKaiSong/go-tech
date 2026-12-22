@@ -10,9 +10,9 @@ async function load(props: Props) {
 export async function generateMetadata(props: Props): Promise<Metadata> {
   try {
     const data = await load(props);
-    return { title: `${data.settings.title} | COG-TECHS`, description: data.settings.description };
+    return { title: `${data.settings.title} | Cog-Techs`, description: data.settings.description };
   } catch {
-    return { title: '博客 | COG-TECHS' };
+    return { title: '博客 | Cog-Techs' };
   }
 }
 export default async function BlogPage(props: Props) {

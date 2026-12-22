@@ -102,9 +102,9 @@ const Header = () => {
           <Link href="/" className="flex items-center gap-2">
             <div className="relative w-10 h-10 rounded-full flex items-center justify-center">
               {/* <Settings className="w-6 h-6 text-primary-foreground" /> */}
-              <Image src="/images/cog-tech-logo.png" alt="logo" fill />
+              <Image src="/images/cog-tech-logo.svg" alt="logo" fill />
             </div>
-            <span className="text-lg font-bold text-white">COG-TECHS</span>
+            <span className="text-lg font-bold text-white">Cog-Techs</span>
           </Link>
 
           <nav className="hidden md:flex items-center gap-1" aria-label="主導航">
