@@ -81,7 +81,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     keywords: metadata[locale].keywords,
     description: metadata[locale].description,
     alternates: await getLocalizedAlternates(locale, requestPathname),
-    icons: [{ rel: 'icon', url: '/favicon.svg' }]
+    icons: [{ rel: 'icon', url: '/images/cog-tech-logo.png' }]
   };
 }
 

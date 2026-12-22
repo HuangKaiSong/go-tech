@@ -41,7 +41,7 @@ const Footer = () => {
           <div className="text-center md:text-left">
             <div className="flex items-center justify-center md:justify-start gap-2 mb-3">
               <div className="relative w-10 h-10 rounded-full flex items-center justify-center">
-                <Image src="/images/cog-tech-logo.svg" alt="logo" fill />
+                <Image src="/images/cog-tech-logo.png" alt="logo" fill />
               </div>
               <span className="text-lg font-bold">Cog-Techs</span>
             </div>
