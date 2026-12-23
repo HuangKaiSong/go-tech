@@ -87,7 +87,7 @@ const Header = () => {
         <div className="hidden md:flex container mx-auto px-4 md:pr-[120px] items-center justify-center md:justify-end gap-x-4 gap-y-1 md:gap-6 text-[11px] md:text-sm">
           <div className="flex items-center gap-1.5 text-white/90">
             <Phone className="w-4 h-4" />
-            <span>+852 5971 1918</span>
+            <span>+852 9411 4892</span>
           </div>
           <div className="flex items-center gap-1.5 text-white/90">
             <Mail className="w-4 h-4" />
@@ -95,7 +95,7 @@ const Header = () => {
           </div>
           <div className="flex items-center gap-1.5 text-white/90">
             <MapPin className="w-4 h-4" />
-            <span>香港九龍觀塘道123號</span>
+            <span>香港九龍觀塘鴻圖道55號幸運工業大廈3樓H室</span>
           </div>
         </div>
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
