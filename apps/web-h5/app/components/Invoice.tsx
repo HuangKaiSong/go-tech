@@ -271,7 +271,7 @@ const Index = ({
               </div>
             </div>
             <Image
-              src="/images/Gotech_Logo.webp"
+              src="/images/cog-tech-logo.png"
               alt="Cog Techs Limited logo"
               width={96}
               height={96}

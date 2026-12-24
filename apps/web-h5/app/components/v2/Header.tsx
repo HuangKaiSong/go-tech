@@ -1,7 +1,7 @@
 'use client';
 
 import { Button, Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@go-tech-frontend/ui';
-// import Logo from "@/assets/Gotech_Logo.webp";
+// import Logo from "@/assets/cog-tech-logo.png";
 import {
   Briefcase,
   Crown,

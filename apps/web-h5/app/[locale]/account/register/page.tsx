@@ -12,7 +12,7 @@ import Link from '@/app/components/Link';
 import { useProgressRouter } from '@/app/hooks/use-progress-router';
 import { useBatchTranslation } from '@/app/hooks/useBatchTranslation';
 import { reportClientHttpError } from '@/app/lib/report-client-http-error';
-// import Logo from "@/assets/Gotech_Logo.webp";
+// import Logo from "@/assets/cog-tech-logo.png";
 import authBgImg from '@/assets/background.webp';
 import { clientFetch } from '@/lib/client-http/client-fetch';
 import { ClientHttpError, isNotifiedClientHttpError } from '@/lib/client-http/client-http-error';
@@ -449,7 +449,7 @@ const Register = () => {
         {/* Logo */}
         <div className="flex flex-col items-center mb-8">
           <Image
-            src="/images/Gotech_Logo.webp"
+            src="/images/cog-tech-logo.png"
             alt="logo"
             className="w-40 h-auto"
             width={160}

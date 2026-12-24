@@ -263,7 +263,7 @@ const ForgetPassword = () => {
         {/* Logo */}
         <div className="flex flex-col items-center mb-8">
           <Image
-            src="/images/Gotech_Logo.webp"
+            src="/images/cog-tech-logo.png"
             alt="logo"
             className="w-40 h-auto"
             loading="eager"

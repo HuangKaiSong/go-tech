@@ -12,7 +12,7 @@ import { useSearchParams } from 'next/navigation';
 import z from 'zod';
 import { useProgressRouter } from '@/app/hooks/use-progress-router';
 import { reportClientHttpError } from '@/app/lib/report-client-http-error';
-// import Logo from "@/assets/Gotech_Logo.webp";
+// import Logo from "@/assets/cog-tech-logo.png";
 import authBgImg from '@/assets/background.webp';
 import { useAuth } from '@/contexts/AuthContext';
 import { getSafePostLoginPath } from '@/lib/auth/auth-redirect';

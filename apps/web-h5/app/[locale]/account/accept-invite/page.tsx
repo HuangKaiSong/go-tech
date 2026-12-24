@@ -1,6 +1,6 @@
 'use client';
 
-// import LogoImg from "@/assets/Gotech_Logo.webp";
+// import LogoImg from "@/assets/cog-tech-logo.png";
 import { Button } from '@go-tech/web-ui';
 import { LogIn, UserPlus, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -17,7 +17,14 @@ const step: Step = 'choose';
 
 const Logo = () => (
   <div className="flex flex-col items-center mb-8">
-    <Image src="/images/Gotech_Logo.webp" alt="logo" className="w-40 h-auto" loading="eager" width={160} height={160} />
+    <Image
+      src="/images/cog-tech-logo.png"
+      alt="logo"
+      className="w-40 h-auto"
+      loading="eager"
+      width={160}
+      height={160}
+    />
   </div>
 );
 

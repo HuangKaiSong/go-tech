@@ -1,6 +1,6 @@
 'use client';
 
-// import Logo from "@/assets/Gotech_Logo.webp";
+// import Logo from "@/assets/cog-tech-logo.png";
 import { Crown, LogOut, Mail, Package, Phone, Settings, User } from 'lucide-react';
 import Image, { type StaticImageData } from 'next/image';
 import { useSearchParams } from 'next/navigation';
@@ -199,7 +199,7 @@ const Header = ({ heroBg, initialBlocks }: { heroBg?: string | StaticImageData; 
   const { isLoggedIn, logout, refetchTenants, tenants, tenantsStatus, token, user } = useAuth();
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const configuredHeroBlock = initialBlocks?.find(block => block.type === 'hero');
-  const defaultLogoSrc = '/images/Gotech_Logo.webp';
+  const defaultLogoSrc = '/images/cog-tech-logo.png';
   const block = initialBlocks?.find(bloc => bloc.type === 'common');
   const {
     emailValue = 'info@cog-techs.com',
