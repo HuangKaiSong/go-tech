@@ -83,9 +83,9 @@ const Header = () => {
       className="site-header h-16 md:h-25 backdrop-blur-xl text-white/70 overflow-hidden select-none sticky top-0 z-50"
       style={headerSurfaceStyle}
     >
-      <div className="md:block backdrop-blur-sm md:py-2" style={headerSurfaceStyle}>
-        <div className="hidden md:flex container mx-auto px-4 md:pr-[120px] items-center justify-center md:justify-end gap-x-4 gap-y-1 md:gap-6 text-[11px] md:text-sm">
-          <div className="flex items-center gap-1.5 text-white/90">
+      <div className="md:block backdrop-blur-sm" style={headerSurfaceStyle}>
+        <div className="hidden md:flex container mx-auto h-9 px-4 md:pr-[120px] items-center justify-end gap-6 text-xs xl:text-sm">
+          <div className="flex shrink-0 items-center gap-1.5 text-white/90">
             <Phone className="w-4 h-4" />
             <span>+852 9411 4892</span>
           </div>
@@ -94,8 +94,8 @@ const Header = () => {
             <span>info@cog-techs.com</span>
           </div>
           <div className="flex items-center gap-1.5 text-white/90">
-            <MapPin className="w-4 h-4" />
-            <span>香港九龍觀塘鴻圖道55號幸運工業大廈3樓H室</span>
+            <MapPin className="w-4 h-4 shrink-0" />
+            <span>{t('Nav.address')}</span>
           </div>
         </div>
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
