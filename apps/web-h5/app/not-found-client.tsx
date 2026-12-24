@@ -115,7 +115,7 @@ const NotFoundClient = () => {
 
           <a
             className="text-primary hover:text-primary/80 ml-1 inline-flex items-center font-medium transition-colors"
-            href="https://api.whatsapp.com/message/85294114892?autoload=1&app_absent=0"
+            href="https://wa.me/85294114892?autoload=1&app_absent=0"
             rel="noopener noreferrer"
             target="_blank"
           >

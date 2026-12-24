@@ -2,7 +2,7 @@
 import 'client-only';
 import Link from 'next/link';
 
-const serviceUri = 'https://wa.me/message/85294114892';
+const serviceUri = 'https://wa.me/85294114892';
 
 export const WhatsappService = () => {
   return (
