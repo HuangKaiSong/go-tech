@@ -1,13 +1,12 @@
 // oxlint-disable-next-line import/no-unassigned-import
 import 'client-only';
 import Link from 'next/link';
-
-const serviceUri = 'https://wa.me/85294114892';
+import { whatsappServiceUrl } from '@/app/lib/whatsapp';
 
 export const WhatsappService = () => {
   return (
     <Link
-      href={serviceUri}
+      href={whatsappServiceUrl}
       target="_blank"
       rel="noopener noreferrer"
       className="fixed bottom-20 right-4 z-50 group md:bottom-6 md:right-6 flex items-center gap-0 hover:gap-2 rounded-full bg-[hsl(var(--whatsapp))] text-primary-foreground shadow-lg hover:shadow-xl hover:scale-105 transition-all p-3.5"

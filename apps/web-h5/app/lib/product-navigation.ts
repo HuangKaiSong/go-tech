@@ -1,6 +1,7 @@
 import type { UrlObject } from 'node:url';
 import type { PackageBizCode } from '@go-tech/types';
 
+export const MESSAGE_BOARD_ID = 'message-board';
 export const SERVICE_PLAN_DETAILS_ID = 'plan-details';
 
 export const getServicePlanDetailsHref = (product: PackageBizCode) =>

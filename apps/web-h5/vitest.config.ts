@@ -17,6 +17,7 @@ export default defineConfig({
       'app/api/admin/translation-dictionary/route.test.ts',
       'app/[[]locale]/account/forget-password/*.test.tsx',
       'app/[[]locale]/blog/*.test.tsx',
+      'app/[[]locale]/contact/*.test.tsx',
       'app/api/admin/manual/route.test.ts',
       'lib/runtime-config/*.vitest.test.{ts,tsx}',
       'app/[[]locale]/feedback/*.test.tsx',

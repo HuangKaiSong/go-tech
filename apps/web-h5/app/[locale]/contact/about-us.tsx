@@ -1,5 +1,7 @@
-import { BarChart3, Boxes, Eye, Globe, GraduationCap, HeartHandshake, Mail, Phone } from 'lucide-react';
+import { BarChart3, Boxes, Eye, Globe, GraduationCap, HeartHandshake, Mail, MessageCircle, Phone } from 'lucide-react';
 import { DynamicText } from '@/app/components/DynamicI18nText.client';
+import { whatsappServiceUrl } from '@/app/lib/whatsapp';
+import MessageBoard from './message-board';
 
 const services = [
   {
@@ -27,7 +29,8 @@ const services = [
 const contacts = [
   { icon: Phone, label: '電話', value: '+852 5971 1918', href: 'tel:+85294114892' },
   { icon: Mail, label: '電郵', value: 'info@cog-techs.com', href: 'mailto:info@cog-techs.com' },
-  { icon: Globe, label: '網站', value: 'cog-techs.com', href: 'https://cog-techs.com' }
+  { icon: Globe, label: '網站', value: 'cog-techs.com', href: 'https://cog-techs.com' },
+  { icon: MessageCircle, label: 'WhatsApp', value: <DynamicText text="WhatsApp 聯絡我們" />, href: whatsappServiceUrl }
 ];
 
 const AboutUs = () => (
@@ -82,19 +85,19 @@ const AboutUs = () => (
       <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-6">
         <DynamicText text="聯絡我們 Contact Us" />
       </h2>
-      <div className="grid md:grid-cols-3 gap-4">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {contacts.map(c => (
           <a
             key={c.label}
             href={c.href}
-            target={c.label === '網站' ? '_blank' : undefined}
+            target={c.href.startsWith('https://') ? '_blank' : undefined}
             rel="noopener noreferrer"
-            className="bg-card rounded-xl border border-border p-5 flex items-center gap-3 shadow-sm hover:border-primary transition-colors"
+            className="bg-card rounded-xl border border-border p-5 flex items-center gap-3 shadow-sm hover:border-primary transition-colors focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
           >
             <div className="w-11 h-11 shrink-0 rounded-full bg-primary text-primary-foreground flex items-center justify-center">
-              <c.icon className="w-5 h-5" />
+              <c.icon className="w-5 h-5" aria-hidden="true" />
             </div>
-            <div>
+            <div className="min-w-0 wrap-anywhere">
               <p className="text-xs text-muted-foreground">
                 <DynamicText text={c.label} />
               </p>
@@ -104,6 +107,7 @@ const AboutUs = () => (
         ))}
       </div>
     </section>
+    <MessageBoard />
   </div>
 );
 

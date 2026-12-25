@@ -1,8 +1,10 @@
 'use client';
 
-import { Button } from '@go-tech-frontend/ui';
+import { buttonVariants } from '@go-tech-frontend/ui';
+import { cn } from '@go-tech/web-ui';
 import { useTranslations } from 'next-intl';
 import Link from '@/app/components/Link';
+import { MESSAGE_BOARD_ID } from '@/app/lib/product-navigation';
 import homeOffice from '@/assets/home-office.jpg';
 import { useProductSelection } from '@/contexts/ProductSelectionContext';
 import { DynamicText } from './DynamicI18nText.client';
@@ -68,10 +70,11 @@ const StatsSection = () => {
           </div>
 
           <div className="flex justify-center">
-            <Link href="/contact">
-              <Button size="lg" className="px-8 py-6 text-lg">
-                {t('relaxedContact')}
-              </Button>
+            <Link
+              href={`/contact#${MESSAGE_BOARD_ID}`}
+              className={cn(buttonVariants({ size: 'lg' }), 'px-8 py-6 text-lg')}
+            >
+              {t('relaxedContact')}
             </Link>
           </div>
         </div>

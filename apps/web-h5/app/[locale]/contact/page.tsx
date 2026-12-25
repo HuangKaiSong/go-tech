@@ -1,19 +1,16 @@
 'use client';
 
-import { Button, Dialog, DialogContent, Input, Textarea, toast } from '@go-tech-frontend/ui';
 import { Award, Handshake, Headphones, Info, TrendingUp } from 'lucide-react';
 import Image from 'next/image';
 import { usePathname, useSearchParams } from 'next/navigation';
-import { Suspense, useState } from 'react';
+import { Suspense } from 'react';
 import Footer from '@/app/components/Footer';
 import Header from '@/app/components/v2/Header';
 import { useProgressRouter } from '@/app/hooks/use-progress-router';
 import partnerBanner from '@/assets/partner-banner.jpg';
-import { clientFetch } from '@/lib/client-http/client-fetch';
-import { isNotifiedClientHttpError } from '@/lib/client-http/client-http-error';
 import { DynamicText } from '../../components/DynamicI18nText.client';
-import { useBatchTranslation } from '../../hooks/useBatchTranslation';
 import AboutUs from './about-us';
+import PartnerForm from './partner-form';
 import styles from './contact.module.css';
 
 const partnerBenefits = [
@@ -37,51 +34,6 @@ const Page = () => {
     else params.delete('tab');
     const query = params.toString();
     router.replace(`${pathname}${query ? `?${query}` : ''}`);
-  };
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    message: ''
-  });
-  const [showSuccess, setShowSuccess] = useState(false);
-  const [pending, setPending] = useState(false);
-  const namePlaceholder = useBatchTranslation('請輸入您的姓名');
-  const emailPlaceholder = useBatchTranslation('請輸入您的電子郵箱');
-  const phonePlaceholder = useBatchTranslation('請輸入您的聯繫電話');
-  const messagePlaceholder = useBatchTranslation('請輸入您想對我們說的');
-  const submitFailed = useBatchTranslation('提交失敗，請稍後重試');
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-
-    try {
-      setPending(true);
-
-      const response = await clientFetch('/go-tech/platform/leaveMessage/add', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(formData)
-      });
-
-      const result = await response.json();
-      if (result?.code !== 200) throw new Error(submitFailed);
-
-      // Show success dialog
-      setShowSuccess(true);
-      // Reset form
-      setFormData({ name: '', email: '', phone: '', message: '' });
-    } catch (error) {
-      if (!isNotifiedClientHttpError(error)) toast.error(error instanceof Error ? error.message : submitFailed);
-    } finally {
-      setPending(false);
-    }
-  };
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
   return (
@@ -153,84 +105,7 @@ const Page = () => {
                   </div>
                 ))}
               </div>
-              <div className="max-w-2xl mx-auto bg-card rounded-xl shadow-lg border-t-4 border-primary p-8 md:p-12">
-                <h2 className="text-3xl md:text-4xl font-bold text-primary text-center mb-2">
-                  <DynamicText text="申請成為合作夥伴" />
-                </h2>
-                <p className="text-center text-muted-foreground mb-10">
-                  <DynamicText text="填寫以下資料，我們的夥伴團隊將盡快與您聯繫" />
-                </p>
-
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div>
-                    <label htmlFor="contact-name" className="block text-lg font-medium text-foreground mb-2">
-                      <DynamicText text="姓名" /> <span className="text-primary">*</span>
-                    </label>
-                    <Input
-                      id="contact-name"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      placeholder={namePlaceholder}
-                      required
-                      className="h-12 border-input"
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="contact-email" className="block text-lg font-medium text-foreground mb-2">
-                      <DynamicText text="電子郵箱" /> <span className="text-primary">*</span>
-                    </label>
-                    <Input
-                      id="contact-email"
-                      name="email"
-                      type="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      placeholder={emailPlaceholder}
-                      required
-                      className="h-12 border-input"
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="contact-phone" className="block text-lg font-medium text-foreground mb-2">
-                      <DynamicText text="聯繫電話" /> <span className="text-primary">*</span>
-                    </label>
-                    <Input
-                      id="contact-phone"
-                      name="phone"
-                      type="tel"
-                      value={formData.phone}
-                      onChange={handleChange}
-                      placeholder={phonePlaceholder}
-                      required
-                      className="h-12 border-input"
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="contact-message" className="block text-lg font-medium text-foreground mb-2">
-                      <DynamicText text="您想說的" /> <span className="text-primary">*</span>
-                    </label>
-                    <Textarea
-                      id="contact-message"
-                      name="message"
-                      value={formData.message}
-                      onChange={handleChange}
-                      placeholder={messagePlaceholder}
-                      required
-                      className="min-h-30 border-input resize-none"
-                    />
-                  </div>
-
-                  <div className="pt-4">
-                    <Button type="submit" className="w-full max-w-xs mx-auto block h-12 text-lg" loading={pending}>
-                      <DynamicText text="提交申請" />
-                    </Button>
-                  </div>
-                </form>
-              </div>
+              <PartnerForm />
               <p className="mt-10 text-center text-lg md:text-xl font-bold text-foreground">
                 <DynamicText text="成為" /> <span className="text-primary">Cog Techs</span>{' '}
                 <DynamicText text="的加盟實施夥伴" />
@@ -241,18 +116,6 @@ const Page = () => {
       </main>
 
       <Footer />
-
-      {/* Success Dialog */}
-      <Dialog open={showSuccess} onOpenChange={setShowSuccess}>
-        <DialogContent className="sm:max-w-md text-center p-8">
-          <h2 className="text-2xl font-bold text-gray-700 mb-4">
-            <DynamicText text="發送成功" />
-          </h2>
-          <p className="text-muted-foreground">
-            <DynamicText text="我們看到後會第一時間跟您聯繫，請耐心等待並保持電話暢通。" />
-          </p>
-        </DialogContent>
-      </Dialog>
     </div>
   );
 };
