@@ -104,7 +104,9 @@ const WhyChooseUs = () => (
           {compare.map(c => (
             <div key={c.task}>
               <div className="flex justify-between text-sm mb-1.5">
-                <span className="font-medium text-foreground">{c.task}</span>
+                <span className="font-medium text-foreground">
+                  <DynamicText text={c.task} />
+                </span>
                 <span className="text-primary font-semibold">
                   <DynamicText text={`節省 ${c.before - c.after}%`} />
                 </span>
