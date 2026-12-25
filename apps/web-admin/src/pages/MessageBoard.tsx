@@ -1,20 +1,23 @@
 import { Pagination, Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@go-tech-frontend/ui';
 import { useQuery } from '@tanstack/react-query';
 import { Empty } from 'antd';
-import { MessageSquareText } from 'lucide-react';
+import { Building2, Handshake, MessageSquare, MessageSquareText, Users } from 'lucide-react';
 import { useState } from 'react';
 
-interface Customer {
+interface Message {
+  bizType: string;
+  company: string;
   createTime: string;
   email: string;
   id: number;
   message: string;
   name: string;
   phone: string;
+  type: number;
 }
 
 interface Reponse {
-  records: Customer[];
+  records: Message[];
   total: number;
 }
 
@@ -80,7 +83,7 @@ const MessageBoard = () => {
       {/* Page Header */}
       <div className="flex items-center gap-3">
         <MessageSquareText className="w-6 h-6 text-primary" />
-        <h1 className="text-2xl font-bold text-foreground">留言板</h1>
+        <h1 className="text-2xl font-bold text-foreground">留言與合作申請</h1>
       </div>
 
       {/* Table */}
@@ -88,21 +91,36 @@ const MessageBoard = () => {
         <Table>
           <TableHeader>
             <TableRow className="bg-table-header hover:bg-table-header">
+              <TableHead className="text-center font-medium">類型</TableHead>
               <TableHead className="text-center font-medium">留言時間</TableHead>
               <TableHead className="text-center font-medium">客戶名稱</TableHead>
+              <TableHead className="text-center font-medium">合作系統</TableHead>
+              <TableHead className="text-center font-medium">公司名稱</TableHead>
               <TableHead className="text-center font-medium">電話號碼</TableHead>
               <TableHead className="text-center font-medium">電子郵箱</TableHead>
               <TableHead className="text-center font-medium">内容</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
-            {data.records.map((customer, index) => (
+            {data.records.map((msg, index) => (
               <TableRow key={index} className="hover:bg-table-hover">
-                <TableCell className="text-center">{customer.createTime}</TableCell>
-                <TableCell className="text-center">{customer.name}</TableCell>
-                <TableCell className="text-center">{customer.phone}</TableCell>
-                <TableCell className="text-center">{customer.email}</TableCell>
-                <TableCell className="text-center w-100 overflow-hidden text-ellipsis">{customer.message}</TableCell>
+                <TableCell className="text-center">
+                  {msg.type === 2 ? (
+                    <Handshake className="size-5 text-primary" />
+                  ) : (
+                    <MessageSquare className="size-5 text-primary" />
+                  )}
+                </TableCell>
+                <TableCell className="text-center">{msg.createTime}</TableCell>
+                <TableCell className="text-center">{msg.name}</TableCell>
+                <TableCell className="text-center">
+                  {msg.bizType?.includes('pms') && <Building2 className="size-5 text-primary" />}
+                  {msg.bizType?.includes('hr') && <Users className="size-5 text-primary" />}
+                </TableCell>
+                <TableCell className="text-center">{msg.company}</TableCell>
+                <TableCell className="text-center">{msg.phone}</TableCell>
+                <TableCell className="text-center">{msg.email}</TableCell>
+                <TableCell className="text-center w-100 overflow-hidden text-ellipsis">{msg.message}</TableCell>
               </TableRow>
             ))}
             {!data.records.length && (
