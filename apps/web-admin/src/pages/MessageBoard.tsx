@@ -125,7 +125,7 @@ const MessageBoard = () => {
             ))}
             {!data.records.length && (
               <TableRow>
-                <TableCell colSpan={5} className="py-8">
+                <TableCell colSpan={8} className="py-8">
                   <div className="flex justify-center items-center">
                     <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} />
                   </div>
