@@ -303,22 +303,34 @@ export default function ServicePlanCatalog({
             <div className="flex items-start gap-3 p-5 rounded-xl bg-card border border-border">
               <Clock className="w-5 h-5 text-primary mt-0.5" />
               <div>
-                <p className="text-sm font-semibold text-foreground">14 天免費試用</p>
-                <p className="text-xs text-muted-foreground">無需信用卡，隨時開通</p>
+                <p className="text-sm font-semibold text-foreground">
+                  <DynamicText text="14 天免費試用" />
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  <DynamicText text="無需信用卡，隨時開通" />
+                </p>
               </div>
             </div>
             <div className="flex items-start gap-3 p-5 rounded-xl bg-card border border-border">
               <Network className="w-5 h-5 text-primary mt-0.5" />
               <div>
-                <p className="text-sm font-semibold text-foreground">彈性升級</p>
-                <p className="text-xs text-muted-foreground">版本之間可隨時升級，按剩餘期折算</p>
+                <p className="text-sm font-semibold text-foreground">
+                  <DynamicText text="彈性升級" />
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  <DynamicText text="版本之間可隨時升級，按剩餘期折算" />
+                </p>
               </div>
             </div>
             <div className="flex items-start gap-3 p-5 rounded-xl bg-card border border-border">
               <Bell className="w-5 h-5 text-primary mt-0.5" />
               <div>
-                <p className="text-sm font-semibold text-foreground">專人支援</p>
-                <p className="text-xs text-muted-foreground">開通後提供教學與客服跟進</p>
+                <p className="text-sm font-semibold text-foreground">
+                  <DynamicText text="專人支援" />
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  <DynamicText text="開通後提供教學與客服跟進" />
+                </p>
               </div>
             </div>
           </div>
