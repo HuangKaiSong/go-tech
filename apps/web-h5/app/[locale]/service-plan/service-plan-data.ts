@@ -1,4 +1,62 @@
-import type { Packages } from '@go-tech/types';
+import { billingLabels, formatPackagePrice, getHrFeatureGroups, getPmsFeatureGroups } from '@go-tech/package-ui/model';
+import type { PackageCardPlan } from '@go-tech/package-ui/model';
+import type { PackageBizCode, Packages } from '@go-tech/types';
+import { getFeaturedPlan, toPackageCardPlan } from '@/app/lib/package-card-plan';
+import { buildPackageCatalog } from '@/app/lib/package-catalog';
+
+const maxVisibleTags = 7;
+
+function getFeatureTags({ features, menu }: PackageCardPlan, product: PackageBizCode) {
+  const getGroups = product === 'hr' ? getHrFeatureGroups : getPmsFeatureGroups;
+  const names =
+    Array.isArray(features) && features.length
+      ? features
+      : getGroups(Array.isArray(menu) ? menu : []).flatMap(group =>
+          group.features.length ? group.features : [group.title]
+        );
+  const tags = [...new Set(names.map(name => (typeof name === 'string' ? name.trim() : '')).filter(Boolean))];
+  return { tags: tags.slice(0, maxVisibleTags), moreCount: Math.max(0, tags.length - maxVisibleTags) };
+}
+
+function getBasePlan(plans: Packages[], product: PackageBizCode) {
+  const basePlans = plans.filter(item => !('packageKind' in item) || item.packageKind !== 'addon');
+  const plan = getFeaturedPlan(basePlans);
+  if (!plan) return;
+
+  const card = toPackageCardPlan(plan);
+  const { billingLabel, billingMode, capacityLabel, count, price } = card;
+  const customCapacity = typeof capacityLabel === 'string' ? capacityLabel.trim() : '';
+  const capacity =
+    customCapacity || (typeof count === 'number' && Number.isSafeInteger(count) && count >= 0 ? count : undefined);
+  const customLabel = typeof billingLabel === 'string' ? billingLabel.trim() : '';
+  const period =
+    customLabel ||
+    (typeof billingMode === 'string' && Object.hasOwn(billingLabels, billingMode) ? billingLabels[billingMode] : '—');
+
+  return {
+    // 详情卡也使用同一周期，缺少配置时避免回退到默认月付。
+    plan: { ...plan, detail: { ...plan.detail, billingLabel: period } },
+    summary: {
+      ...getFeatureTags(card, product),
+      addonNames: (plan.additionalItems ?? []).map(addon => addon.itemName),
+      billingLabel: period,
+      capacity,
+      packageName: plan.packageName,
+      price: formatPackagePrice(price)
+    }
+  };
+}
+
+export function buildServicePlanCatalog(response: unknown, product: PackageBizCode) {
+  const catalog = buildPackageCatalog(response);
+  const basePlans = { hr: getBasePlan(catalog.hr, 'hr'), pms: getBasePlan(catalog.pms, 'pms') };
+  return {
+    plan: basePlans[product]?.plan,
+    summaries: { hr: basePlans.hr?.summary, pms: basePlans.pms?.summary }
+  };
+}
+
+export type ServicePlanSummaries = ReturnType<typeof buildServicePlanCatalog>['summaries'];
 
 type DisplayFeature = {
   menuIcon?: string;

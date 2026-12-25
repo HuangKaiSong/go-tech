@@ -5,11 +5,31 @@ import { Children, type HTMLAttributes, type ReactNode, useEffect, useRef, useSt
 import { useViewMode } from '@/contexts/view-mode-context';
 import { getCardScrollTarget, getClosestCard } from '@/lib/swipe-row';
 
-type SwipeRowProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & { children: ReactNode };
+type SwipeRowProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
+  children: ReactNode;
+  selectedIndex?: number;
+};
 type DragState = { index: number; left: number; moved: boolean; pointerId: number; x: number; y: number };
 
+function getTargets(el: HTMLDivElement, scale: number) {
+  const viewportLeft = el.getBoundingClientRect().left + el.clientLeft * scale;
+  return Array.from(el.children)
+    .filter((child): child is HTMLElement => child instanceof HTMLElement)
+    .map(child =>
+      getCardScrollTarget({
+        cardLeft: child.getBoundingClientRect().left,
+        cardWidth: child.offsetWidth,
+        viewportLeft,
+        viewportWidth: el.clientWidth,
+        scrollLeft: el.scrollLeft,
+        maxScroll: Math.max(0, el.scrollWidth - el.clientWidth),
+        scale
+      })
+    );
+}
+
 /** A single carousel implementation for touch, pen and mouse, including scaled previews. */
-export default function SwipeRow({ children, className = '', ...props }: SwipeRowProps) {
+export default function SwipeRow({ children, className = '', selectedIndex, ...props }: SwipeRowProps) {
   const { frame, isMobile } = useViewMode();
   const scale = frame?.scale ?? 1;
   const ref = useRef<HTMLDivElement>(null);
@@ -20,29 +40,11 @@ export default function SwipeRow({ children, className = '', ...props }: SwipeRo
   const ignoreClick = useRef(false);
   const clickTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
-  const getTargets = () => {
-    const el = ref.current;
-    if (!el) return [];
-    const viewportLeft = el.getBoundingClientRect().left + el.clientLeft * scale;
-    return Array.from(el.children)
-      .filter((child): child is HTMLElement => child instanceof HTMLElement)
-      .map(child =>
-        getCardScrollTarget({
-          cardLeft: child.getBoundingClientRect().left,
-          cardWidth: child.offsetWidth,
-          viewportLeft,
-          viewportWidth: el.clientWidth,
-          scrollLeft: el.scrollLeft,
-          maxScroll: Math.max(0, el.scrollWidth - el.clientWidth),
-          scale
-        })
-      );
-  };
-
   const goTo = (nextIndex: number) => {
     const el = ref.current;
-    const targets = getTargets();
-    if (!el || targets.length === 0) return;
+    if (!el) return;
+    const targets = getTargets(el, scale);
+    if (targets.length === 0) return;
     const targetIndex = Math.max(0, Math.min(targets.length - 1, nextIndex));
     el.scrollTo({
       left: targets[targetIndex],
@@ -53,26 +55,12 @@ export default function SwipeRow({ children, className = '', ...props }: SwipeRo
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    if (isMobile && selectedIndex !== undefined) {
+      const target = getTargets(el, scale)[selectedIndex];
+      if (target !== undefined) el.scrollLeft = target;
+    }
     const updateIndex = () => {
-      const cards = Array.from(el.children).filter((child): child is HTMLElement => child instanceof HTMLElement);
-      const first = cards[0];
-      if (!first) {
-        setIndex(0);
-        return;
-      }
-      const left = el.getBoundingClientRect().left + el.clientLeft * scale;
-      const targets = cards.map(child =>
-        getCardScrollTarget({
-          cardLeft: child.getBoundingClientRect().left,
-          cardWidth: child.offsetWidth,
-          viewportLeft: left,
-          viewportWidth: el.clientWidth,
-          scrollLeft: el.scrollLeft,
-          maxScroll: Math.max(0, el.scrollWidth - el.clientWidth),
-          scale
-        })
-      );
-      setIndex(getClosestCard(targets, el.scrollLeft));
+      setIndex(getClosestCard(getTargets(el, scale), el.scrollLeft));
     };
     const observer = new ResizeObserver(updateIndex);
     observer.observe(el);
@@ -83,7 +71,7 @@ export default function SwipeRow({ children, className = '', ...props }: SwipeRo
       observer.disconnect();
       el.removeEventListener('scroll', updateIndex);
     };
-  }, [count, scale]);
+  }, [count, isMobile, scale, selectedIndex]);
 
   useEffect(
     () => () => {
@@ -103,7 +91,7 @@ export default function SwipeRow({ children, className = '', ...props }: SwipeRo
     const distance = el.scrollLeft - current.left;
     goTo(
       cancelled
-        ? getClosestCard(getTargets(), el.scrollLeft)
+        ? getClosestCard(getTargets(el, scale), el.scrollLeft)
         : current.index + (Math.abs(distance) > 30 ? Math.sign(distance) : 0)
     );
     ignoreClick.current = true;

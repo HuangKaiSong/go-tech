@@ -10,6 +10,16 @@ import { useViewMode } from '@/contexts/view-mode-context';
 import { MOBILE_BREAKPOINT } from '@/lib/view-mode';
 import { NavigationProgress } from './navigation-progress';
 
+function scrollToHash() {
+  if (!location.hash) return;
+  try {
+    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    target?.scrollIntoView({ block: target.dataset.scrollBlock === 'center' ? 'center' : 'start', behavior: 'smooth' });
+  } catch {
+    // Ignore malformed URL fragments.
+  }
+}
+
 export default function ViewModeShell({ children, controls }: { children: ReactNode; controls?: ReactNode }) {
   const { frame, mode, setMode } = useViewMode();
   const automaticMode = (frame?.width ?? 1280) <= MOBILE_BREAKPOINT ? 'mobile' : 'pc';
@@ -39,14 +49,6 @@ export default function ViewModeShell({ children, controls }: { children: ReactN
       const root = scrollRoot.current;
       if (root) scrollPositions.current.set(previousRoute.current, root.scrollTop);
       historyNavigation.current = true;
-    };
-    const scrollToHash = () => {
-      if (!location.hash) return;
-      try {
-        document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({ block: 'start' });
-      } catch {
-        // Ignore malformed URL fragments.
-      }
     };
     window.addEventListener('popstate', restoreHistory, true);
     window.addEventListener('hashchange', scrollToHash);
@@ -83,14 +85,7 @@ export default function ViewModeShell({ children, controls }: { children: ReactN
     // Stop a pending restore as soon as the user starts interacting with the new page.
     const inputEvents = ['wheel', 'touchstart', 'pointerdown', 'keydown'] as const;
     for (const event of inputEvents) root.addEventListener(event, stopRestoring, { passive: true });
-    const animation = requestAnimationFrame(() => {
-      if (!location.hash) return;
-      try {
-        document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({ block: 'start' });
-      } catch {
-        // Ignore malformed URL fragments.
-      }
-    });
+    const animation = requestAnimationFrame(scrollToHash);
     return () => {
       cancelAnimationFrame(animation);
       stopRestoring();

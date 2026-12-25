@@ -1,4 +1,4 @@
-import { act, fireEvent, render } from '@testing-library/react';
+import { act, fireEvent, render, waitFor } from '@testing-library/react';
 import { useEffect } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import ViewModeShell from '@/app/components/ViewModeShell';
@@ -6,7 +6,7 @@ import ViewModeShell from '@/app/components/ViewModeShell';
 const route = vi.hoisted(() => ({ pathname: '/', pending: false, mode: 'mobile' }));
 vi.mock('next/navigation', () => ({
   usePathname: () => route.pathname,
-  useSearchParams: () => new URLSearchParams('product=pms')
+  useSearchParams: () => new URLSearchParams(location.search)
 }));
 vi.mock('@/contexts/view-mode-context', () => ({
   useViewMode: () => ({ mode: route.mode, setMode: vi.fn(), frame: { width: 430, height: 720, scale: 1 } })
@@ -22,6 +22,40 @@ beforeEach(() => {
 });
 
 describe('application frame and real route lifecycle', () => {
+  it('centers opted-in anchors on load, product changes and hash changes', async ({ onTestFinished }) => {
+    const initialUrl = location.href;
+    onTestFinished(() => history.replaceState(null, '', initialUrl));
+    route.pathname = '/service-plan';
+    history.replaceState(null, '', '/service-plan?product=pms#plans');
+    const anchors = (
+      <>
+        <div id="plans" data-scroll-block="center">
+          Plans
+        </div>
+        <div id="other">Other</div>
+      </>
+    );
+    const view = render(<ViewModeShell>{anchors}</ViewModeShell>);
+    const center = vi.fn();
+    const start = vi.fn();
+    view.getByText('Plans').scrollIntoView = center;
+    view.getByText('Other').scrollIntoView = start;
+    await waitFor(() => expect(center).toHaveBeenCalledWith(expect.objectContaining({ block: 'center' })));
+
+    center.mockClear();
+    history.replaceState(null, '', '?product=hr#plans');
+    view.rerender(<ViewModeShell>{anchors}</ViewModeShell>);
+    await waitFor(() => expect(center).toHaveBeenCalledWith(expect.objectContaining({ block: 'center' })));
+
+    history.replaceState(null, '', '#other');
+    fireEvent(window, new HashChangeEvent('hashchange'));
+    expect(start).toHaveBeenCalledWith(expect.objectContaining({ block: 'start' }));
+    center.mockClear();
+    history.replaceState(null, '', '#plans');
+    fireEvent(window, new HashChangeEvent('hashchange'));
+    expect(center).toHaveBeenCalledWith(expect.objectContaining({ block: 'center' }));
+  });
+
   it('preserves page state while changing display modes', () => {
     const mount = vi.fn();
     function Page() {

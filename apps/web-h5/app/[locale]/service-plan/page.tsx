@@ -1,39 +1,30 @@
 import type { PackageBizCode } from '@go-tech/types';
 import Footer from '@/app/components/Footer';
 import Header from '@/app/components/v2/Header';
-import { buildPackageCatalog } from '@/app/lib/package-catalog';
 import servicePlanBg from '@/assets/service-plan-bg.jpg';
 import { captureServerError } from '@/lib/browser-monitor/server';
 import { getBaseUrl } from '@/lib/http';
 import { serverPlatformFetch } from '@/lib/server-fetch';
 import { DynamicText } from '../../components/DynamicI18nText';
-import PricingCard from './_renderPackage';
-import EmptyCatalog from './EmptyCatalog';
+import ServicePlanCatalog from './service-plan-catalog';
+import { buildServicePlanCatalog } from './service-plan-data';
 
-import { type ExtendedPackages, buildServicePlans } from './service-plan-data';
+async function loadServicePlanCatalog(product: PackageBizCode) {
+  const baseUrl = await getBaseUrl();
+  try {
+    const response = await serverPlatformFetch(`${baseUrl}/go-tech/platform/platformPackage/enabledList`);
+    return buildServicePlanCatalog(await response.json(), product);
+  } catch (error) {
+    await captureServerError(error);
+    return buildServicePlanCatalog(null, product);
+  }
+}
 
 const ServicePlan = async ({ searchParams }: { searchParams: Promise<{ product?: string | string[] }> }) => {
-  let packages: ExtendedPackages[] = [];
-  const baseUrl = await getBaseUrl();
   const productParam = (await searchParams).product;
   const requestedProduct = Array.isArray(productParam) ? productParam[0] : productParam;
   const product: PackageBizCode = requestedProduct === 'hr' ? 'hr' : 'pms';
-  const hasProduct = requestedProduct === 'hr' || requestedProduct === 'pms';
-
-  try {
-    const packagesData = (await serverPlatformFetch(`${baseUrl}/go-tech/platform/platformPackage/enabledList`).then(
-      res => res.json()
-    )) as unknown;
-    const productPlans = buildPackageCatalog(packagesData)[product].filter(
-      currentPackage => (currentPackage.detail?.packageKind || 'plan') === 'plan'
-    );
-
-    packages = buildServicePlans(productPlans);
-  } catch (error) {
-    await captureServerError(error);
-    packages = [];
-    console.log(error);
-  }
+  const catalog = await loadServicePlanCatalog(product);
 
   return (
     <div className="min-h-screen bg-background">
@@ -49,8 +40,7 @@ const ServicePlan = async ({ searchParams }: { searchParams: Promise<{ product?:
         </div>
       </section>
 
-      {/* Pricing Cards Section */}
-      {hasProduct ? <PricingCard packages={packages} product={product} /> : <EmptyCatalog />}
+      <ServicePlanCatalog product={product} {...catalog} />
       <Footer />
     </div>
   );

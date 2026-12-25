@@ -17,6 +17,7 @@ import {
   getPurchaseTotals,
   normalizeQuantity
 } from '@/app/lib/package-purchase';
+import { getServicePlanDetailsHref } from '@/app/lib/product-navigation';
 import servicePlanBg from '@/assets/service-plan-bg.jpg';
 import { needAddonsAtom, selectedMonthsAtom, selectedServicesAtom } from '@/contexts/Order.jotai';
 import { useProductSelection } from '@/contexts/ProductSelectionContext';
@@ -470,7 +471,7 @@ const SelectPlan = ({ plan: inputPlan, planId }: { plan: Packages; planId?: stri
           <div className="flex justify-center gap-4">
             <Button
               variant="outline"
-              onClick={() => router.push(`/service-plan?product=${plan.bizCode}`)}
+              onClick={() => router.push(getServicePlanDetailsHref(plan.bizCode))}
               className="h-12 min-w-45 border-primary text-primary"
             >
               <DynamicText text="上一步" />

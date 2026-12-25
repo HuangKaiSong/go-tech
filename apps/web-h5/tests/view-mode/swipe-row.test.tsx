@@ -13,8 +13,8 @@ afterEach(() => {
 
 function mount() {
   const click = vi.fn();
-  const result = render(
-    <SwipeRow>
+  const row = (selectedIndex?: number) => (
+    <SwipeRow selectedIndex={selectedIndex}>
       <a href="#plan" onClick={click}>
         普通版
       </a>
@@ -22,6 +22,7 @@ function mount() {
       <div>豪華版</div>
     </SwipeRow>
   );
+  const result = render(row());
   const track = result.container.querySelector<HTMLElement>('[data-carousel-track]');
   if (!track) throw new Error('Missing carousel track');
   Object.defineProperties(track, { clientWidth: { value: 400 }, scrollWidth: { value: 1100 } });
@@ -35,10 +36,21 @@ function mount() {
   track.scrollTo = vi.fn(options => {
     if (typeof options === 'object') track.scrollLeft = options.left ?? 0;
   });
-  return { track, click };
+  return { track, click, select: (index: number) => result.rerender(row(index)) };
 }
 
 describe('touch and pointer carousel', () => {
+  it('reveals the selected system and still allows browsing the other cards', () => {
+    const { select, track } = mount();
+    select(1);
+    expect(track.scrollLeft).toBe(342);
+    expect(screen.getByText('2/3')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: '上一個' }));
+    expect(track.scrollLeft).toBe(0);
+    fireEvent.scroll(track);
+    expect(screen.getByText('1/3')).toBeTruthy();
+  });
+
   it.each(['touch', 'mouse', 'pen'])(
     'swipes with %s in logical coordinates and suppresses accidental card navigation',
     pointerType => {

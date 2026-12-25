@@ -1,6 +1,11 @@
 import type { UrlObject } from 'node:url';
 import type { PackageBizCode } from '@go-tech/types';
 
+export const SERVICE_PLAN_DETAILS_ID = 'plan-details';
+
+export const getServicePlanDetailsHref = (product: PackageBizCode) =>
+  `/service-plan?product=${product}#${SERVICE_PLAN_DETAILS_ID}`;
+
 const externalHrefPattern = /^(?:[a-z][a-z\d+.-]*:|\/\/|#)/i;
 
 const appendProductToSearch = (search: string, product: PackageBizCode) => {
